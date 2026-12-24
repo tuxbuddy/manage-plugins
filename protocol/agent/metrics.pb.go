@@ -521,7 +521,7 @@ const file_agent_metrics_proto_rawDesc = "" +
 	"\bNumValue\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\x01R\x05value\" \n" +
 	"\bStrValue\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\tR\x05valueB9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\x05value\x18\x01 \x01(\tR\x05valueB3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_metrics_proto_rawDescOnce sync.Once

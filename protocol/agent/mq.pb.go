@@ -182,7 +182,7 @@ const file_agent_mq_proto_rawDesc = "" +
 	"\tserver_ts\x18\x02 \x01(\x03R\bserverTs\x12\x18\n" +
 	"\apayload\x18\x03 \x01(\fR\apayload\x12\x15\n" +
 	"\x06is_key\x18\x04 \x01(\bR\x05isKey\x12\x19\n" +
-	"\bagent_ip\x18\x05 \x01(\tR\aagentIpB9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\bagent_ip\x18\x05 \x01(\tR\aagentIpB3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_mq_proto_rawDescOnce sync.Once

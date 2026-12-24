@@ -111,7 +111,7 @@ const file_agent_logs_proto_rawDesc = "" +
 	"\x05value\x18\x05 \x01(\fR\x05value\x1a7\n" +
 	"\tTagsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_logs_proto_rawDescOnce sync.Once

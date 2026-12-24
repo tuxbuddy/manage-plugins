@@ -242,7 +242,7 @@ const file_agent_plugin_proto_rawDesc = "" +
 	"\x0fOTLPMetricsType\x10\x15\x12\x12\n" +
 	"\x0eOTLPTracesType\x10\x16\x12\x10\n" +
 	"\fOTLPLogsType\x10\x17\x12\x19\n" +
-	"\x15PrometheusMetricsType\x10\x1eB9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\x15PrometheusMetricsType\x10\x1eB3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_plugin_proto_rawDescOnce sync.Once

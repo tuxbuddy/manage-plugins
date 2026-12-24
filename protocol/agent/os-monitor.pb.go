@@ -908,7 +908,7 @@ const file_agent_os_monitor_proto_rawDesc = "" +
 	"\n" +
 	"tx_dropped\x18\x06 \x01(\x04H\x01R\ttxDropped\x88\x01\x01B\r\n" +
 	"\v_rx_droppedB\r\n" +
-	"\v_tx_droppedB9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\v_tx_droppedB3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_os_monitor_proto_rawDescOnce sync.Once

@@ -10,7 +10,7 @@ TuxBuddy Manage 套件的**插件侧独立仓库**：插件 SDK、协议契约�
 | 目录 | Go module | 说明 |
 | --- | --- | --- |
 | `sdk/` | `github.com/tuxbuddy/manage-plugins/sdk` | 插件 → 宿主推送 SDK：Unix socket 帧协议、握手/版本协商、`Capabilities` 模型、指标/事件推送、`matcher`、`kmsg`、`containerattr` |
-| `protocol/` | `github.com/tuxbuddy/manage-plugins/protocol` | protobuf 契约（`.proto` 与生成代码）：`agent` / `asset` / `command` / `common` / `data` / `file` / `heartbeat` / `task` |
+| `protocol/` | `github.com/tuxbuddy/manage-plugins/protocol` | protobuf 契约（`.proto` 与生成代码）：`agent`（插件数据/指标/日志等受管节点消息）。旧 tms 协议包（asset/command/common/data/file/heartbeat/task）随 legacy TCP/tRPC 下线已于 2026-12-24 移除 |
 | `bpfevent/` | `github.com/tuxbuddy/manage-plugins/bpfevent` | `bpf-event/v1` 契约校验器：与 `system-monitor` 共享同一份黄金向量，CI 对账防漂移 |
 | `policy/` | `github.com/tuxbuddy/manage-plugins/policy` | 节点本地策略引擎（`Config` / `Engine` / `ParseYAML`）：宿主与插件（如 `ebpf-sensor -policy-file`）共用同一套裁决语义 |
 | `docs/metrics-help.csv` | — | 采集面指标字典（`os_monitor` / `kernel_monitor` / `kmsg_monitor` / `relay` / `ebpf_sensor` 分组），各插件字典漂移门读取 |
