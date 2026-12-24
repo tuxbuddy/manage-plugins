@@ -160,12 +160,21 @@ func (r *runningNode) stop() {
 
 func waitFor(t *testing.T, timeout time.Duration, what string, cond func() bool) {
 	t.Helper()
+	waitForDump(t, timeout, what, cond, nil)
+}
+
+// waitForDump 同 waitFor，超时后会调用 dump 输出现场（节点状态等），便于排查 CI flake。
+func waitForDump(t *testing.T, timeout time.Duration, what string, cond func() bool, dump func()) {
+	t.Helper()
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
 		if cond() {
 			return
 		}
 		time.Sleep(20 * time.Millisecond)
+	}
+	if dump != nil {
+		dump()
 	}
 	t.Fatalf("timed out waiting for %s", what)
 }
@@ -500,37 +509,49 @@ func TestReconnectAfterMiddleNodeRestart(t *testing.T) {
 	fx := newChain(t, true, nil, 0)
 	fx.waitReady(t)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
-	waitFor(t, 5*time.Second, "initial dial works", func() bool {
+	// dialOnce 每次尝试都用全新的短超时 ctx。不能复用一个 ctx 贯穿整个测试：
+	// 前几个阶段（等链路建立、摘路由）在高负载机器上很容易吃掉 3 秒，
+	// 复用过期 ctx 会让 Dial 把过期 deadline 写进 OpenRequest.Deadline 传到下游，
+	// 重连恢复阶段每次尝试必然失败，表现为与本用例无关的偶发超时。
+	dialOnce := func() bool {
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
 		conn, err := fx.a.node.Dial(ctx, "/a/b/c/d", "http")
 		if err != nil {
 			return false
 		}
 		_ = conn.Close()
 		return true
-	})
+	}
+	dumpChain := func() {
+		for _, n := range []struct {
+			name string
+			node *relay.Node
+		}{{"a", fx.a.node}, {"b", fx.b.node}, {"c", fx.c.node}, {"d", fx.d.node}} {
+			t.Logf("node %s stats: %+v", n.name, n.node.Stats())
+		}
+	}
+
+	waitFor(t, 5*time.Second, "initial dial works", dialOnce)
 
 	// 杀掉中间节点 C：B 的子路由被摘除，A.Dial 立刻拿到明确错误码（不假装透明重连）。
 	fx.c.stop()
 	waitFor(t, 5*time.Second, "route removed after C stop", func() bool {
 		return fx.b.node.Stats().Children == 0
 	})
-	if _, err := fx.a.node.Dial(ctx, "/a/b/c/d", "http"); relay.CodeOf(err) != relay.ErrCodeNoRoute {
-		t.Fatalf("code after C stop = %q (err=%v), want no_route", relay.CodeOf(err), err)
+	{
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		_, err := fx.a.node.Dial(ctx, "/a/b/c/d", "http")
+		cancel()
+		if relay.CodeOf(err) != relay.ErrCodeNoRoute {
+			t.Fatalf("code after C stop = %q (err=%v), want no_route", relay.CodeOf(err), err)
+		}
 	}
 
 	// 重启 C（相同监听地址）：C 重连 B、D 重连 C，链路自动恢复。
 	fx.c = startNode(t, fx.cfgC)
 	fx.waitReady(t)
-	waitFor(t, 10*time.Second, "dial recovers after C restart", func() bool {
-		conn, err := fx.a.node.Dial(ctx, "/a/b/c/d", "http")
-		if err != nil {
-			return false
-		}
-		_ = conn.Close()
-		return true
-	})
+	waitForDump(t, 15*time.Second, "dial recovers after C restart", dialOnce, dumpChain)
 }
 
 // 正向可达场景：父节点 dial 子节点（dial: peer 的反面），不要求子节点出站；

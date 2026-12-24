@@ -1,10 +1,8 @@
 package config
 
 import (
-	"os"
-
+	sdkconfig "github.com/tuxbuddy/manage-plugins/sdk/config"
 	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
-	"gopkg.in/yaml.v3"
 )
 
 // fs_health（manage-agent#88）包内缺省值（仅 enabled=true 时生效）。
@@ -100,16 +98,12 @@ type AppConfig struct {
 	} `yaml:"container"`
 }
 
-// NewAppConfig 从配置文件创建配置对象
+// NewAppConfig 从配置文件创建配置对象。
+// 统一走 sdk/config（oekit core，manage-plugins#6）：${VAR} 展开 + 严格键面
+// （拼错/已下线的键启动即报错，不再静默忽略）。
 func NewAppConfig(path string) (*AppConfig, error) {
-	content, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-
 	var cfg AppConfig
-	err = yaml.Unmarshal(content, &cfg)
-	if err != nil {
+	if err := sdkconfig.LoadFile(path, &cfg); err != nil {
 		return nil, err
 	}
 

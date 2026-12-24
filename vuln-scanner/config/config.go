@@ -17,7 +17,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"gopkg.in/yaml.v3"
+	sdkconfig "github.com/tuxbuddy/manage-plugins/sdk/config"
 )
 
 // Config 是插件清单 + 扫描配置的解析结果。
@@ -73,8 +73,20 @@ func Load() (*Config, error) {
 		return nil, fmt.Errorf("read config %s: %w", path, err)
 	}
 	var cfg Config
-	if err := yaml.Unmarshal(raw, &cfg); err != nil {
+	if err := sdkconfig.UnmarshalLenient(raw, &cfg); err != nil {
 		return nil, fmt.Errorf("parse config %s: %w", path, err)
+	}
+	// 统一走 sdk/config（oekit core，manage-plugins#6）：清单形态下清单键
+	// （version/exec_path/...）归 agent 消费，这里只对摘出的 vuln_scanner:
+	// 子文档做严格键面判定（拼错键启动即报错，不再静默忽略）。
+	if section, found, err := sdkconfig.ExtractSection(raw, "vuln_scanner"); err != nil {
+		return nil, fmt.Errorf("extract vuln_scanner section: %w", err)
+	} else if found {
+		var vs VulnScannerConfig
+		if err := sdkconfig.Unmarshal(section, &vs); err != nil {
+			return nil, fmt.Errorf("parse vuln_scanner section: %w", err)
+		}
+		cfg.VulnScanner = vs
 	}
 	cfg.applyDefaults()
 	return &cfg, nil

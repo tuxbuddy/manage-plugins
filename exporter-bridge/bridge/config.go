@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"gopkg.in/yaml.v3"
+	sdkconfig "github.com/tuxbuddy/manage-plugins/sdk/config"
 )
 
 // 插件缺省常量（可被 app.conf.yml 的 bridge: 节覆盖）。
@@ -187,11 +187,9 @@ type Exporter struct {
 // 并补齐缺省值。
 func Load(mainPath, instanceDir string) (*AppConfig, error) {
 	cfg := &AppConfig{}
-	raw, err := os.ReadFile(mainPath)
-	if err != nil {
-		return nil, fmt.Errorf("read config %s: %w", mainPath, err)
-	}
-	if err := yaml.Unmarshal(raw, cfg); err != nil {
+	// 统一走 sdk/config（oekit core，manage-plugins#6）：${VAR} 展开 + 严格键面
+	//（拼错/已下线的键启动即报错，不再静默忽略）。
+	if err := sdkconfig.LoadFile(mainPath, cfg); err != nil {
 		return nil, fmt.Errorf("parse config %s: %w", mainPath, err)
 	}
 	if instanceDir != "" {
@@ -209,14 +207,10 @@ func Load(mainPath, instanceDir string) (*AppConfig, error) {
 		sort.Strings(names)
 		for _, name := range names {
 			path := filepath.Join(instanceDir, name)
-			raw, err := os.ReadFile(path)
-			if err != nil {
-				return nil, fmt.Errorf("read instance %s: %w", path, err)
-			}
 			var inst struct {
 				Exporter *Exporter `yaml:"exporter"`
 			}
-			if err := yaml.Unmarshal(raw, &inst); err != nil {
+			if err := sdkconfig.LoadFile(path, &inst); err != nil {
 				return nil, fmt.Errorf("parse instance %s: %w", path, err)
 			}
 			if inst.Exporter == nil {

@@ -56,7 +56,7 @@ make test
 cd os-monitor && go test ./... -count=1
 ```
 
-> 平台提示：在 macOS 上运行全量测试时，`sysinfo-collector/hardware` 的 `TestGetIfaceIPs_FallsBackToNetlink` 依赖 Linux netlink，会失败（与本次改动无关，CI 在 ubuntu-latest 上运行）。
+> 平台提示：macOS 可跑全量测试；`sysinfo-collector/hardware` 中依赖 Linux sysfs 的用例放在 `//go:build linux` 文件里，非 Linux 平台自动跳过编译。
 
 ## 模块与版本约定
 

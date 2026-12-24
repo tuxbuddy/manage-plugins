@@ -51,6 +51,14 @@ net:
     # /sys/class/infiniband/*/ports/*/counters/*（RDMA counter 原名透传）
     enabled: false
     interval: 10
+  # 网卡链路层健康（#92：/sys/class/net/* 的 speed/duplex/operstate/carrier/
+  # carrier_changes/mtu + bond 拓扑 slaves/active_slave/mode/mii_status）。
+  # **enabled 默认 false**；开启后 interval 缺省 10s。注意：netdev_link 是
+  # net: 的子键（与 hw_drop/rdma_link 同级）；顶层书写会被严格键面判定拒绝
+  # （manage-plugins#6）。
+  netdev_link:
+    enabled: false
+    interval: 10
 
 # cgroup io 控制面（#72：io.max 限速参数 / io.stat 计数 / io.cost 成本信号）
 io:
@@ -159,7 +167,3 @@ delayacct:
 # **enabled 默认 false**：新增接口维度序列，按节点角色（物理网卡多/Bond
 # 节点）显式开；开启后 interval 缺省 10s。虚拟网卡 speed=-1/缺文件 → 对应
 # 指标缺席不伪造；/sys/class/net 缺失 → unsupported。与 #85（队列/丢包/
-# RDMA）互补，ethtool -S/-i 归按需诊断（不 exec 外部命令）。
-netdev_link:
-  enabled: false
-  interval: 10

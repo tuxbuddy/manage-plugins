@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"gopkg.in/yaml.v3"
+	sdkconfig "github.com/tuxbuddy/manage-plugins/sdk/config"
 )
 
 // 链路 dial 方向取值。
@@ -210,20 +210,31 @@ func LoadFile(path string) (*Config, error) {
 }
 
 // Parse 解析配置字节（形态识别同 LoadFile），补齐缺省值并校验。
+//
+// 统一走 sdk/config（oekit core，manage-plugins#6）：
+//   - 清单形态（顶层 relay: 段）：对摘出的 relay: 子文档做严格键面判定
+//     （拼错键启动即报错）；清单其余字段（name/exec_path/...）归 agent 消费，
+//     不在本包判定范围。
+//   - 独立节点配置形态（存量平铺）：兼容旧文件保持宽松解码（UnmarshalLenient），
+//     平铺形态含历史键，升级收敛后再收紧。
 func Parse(raw []byte) (*Config, error) {
-	var doc fileDoc
-	if err := yaml.Unmarshal(raw, &doc); err != nil {
+	if section, found, err := sdkconfig.ExtractSection(raw, "relay"); err != nil {
 		return nil, fmt.Errorf("parse relay config: %w", err)
-	}
-	var cfg *Config
-	if doc.Relay != nil {
-		cfg = doc.Relay
-	} else {
-		cfg = &Config{}
-		if err := yaml.Unmarshal(raw, cfg); err != nil {
+	} else if found {
+		cfg := &Config{}
+		if err := sdkconfig.Unmarshal(section, cfg); err != nil {
 			return nil, fmt.Errorf("parse relay config: %w", err)
 		}
+		return finishParse(cfg)
 	}
+	cfg := &Config{}
+	if err := sdkconfig.UnmarshalLenient(raw, cfg); err != nil {
+		return nil, fmt.Errorf("parse relay config: %w", err)
+	}
+	return finishParse(cfg)
+}
+
+func finishParse(cfg *Config) (*Config, error) {
 	cfg.ApplyDefaults()
 	if err := cfg.Validate(); err != nil {
 		return nil, err

@@ -1,12 +1,11 @@
 package config
 
 import (
-	"os"
 	"regexp"
 
 	"github.com/tuxbuddy/manage-plugins/kernel-monitor/logger"
+	sdkconfig "github.com/tuxbuddy/manage-plugins/sdk/config"
 	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
-	"gopkg.in/yaml.v3"
 )
 
 // AppConfig 是 kernel-monitor 插件的配置结构（manage-agent#70/#72）。
@@ -225,14 +224,12 @@ const (
 )
 
 // NewAppConfig 从配置文件创建配置对象并补齐缺省值。
+// NewAppConfig 从配置文件创建配置对象并补齐缺省值。
+// 统一走 sdk/config（oekit core，manage-plugins#6）：${VAR} 展开 + 严格键面
+// （拼错/已下线的键启动即报错，不再静默忽略）。
 func NewAppConfig(path string) (*AppConfig, error) {
-	content, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-
 	var cfg AppConfig
-	if err := yaml.Unmarshal(content, &cfg); err != nil {
+	if err := sdkconfig.LoadFile(path, &cfg); err != nil {
 		return nil, err
 	}
 
