@@ -1,0 +1,35 @@
+manage-plugins
+Copyright (C) 2026 The manage-plugins Authors
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License version 2 as
+published by the Free Software Foundation. See the LICENSE file in
+the root of this repository for the full license text.
+
+SPDX-License-Identifier: GPL-2.0-only
+
+This product includes software licensed under other terms:
+
+- Split from tuxbuddy/manage-agent (plugins/ directory), which is derived
+  from OpenCloudOS OCManager (https://gitee.com/OpenCloudOS/ocmanager) and
+  ocm-agent (https://gitee.com/OpenCloudOS/ocm-agent):
+  Copyright (C) 2024-2026 OpenCloudOS and The OCManager Authors.
+  Those upstream repositories are distributed under the GNU General Public
+  License v2.0. This repository is distributed under GPL-2.0-only.
+
+- BPF event contract golden vectors (bpfevent/testdata/) are synchronized
+  from tuxbuddy/system-monitor (MIT License, Copyright (c) 2026 tuxbuddy).
+
+- Optional components fetched separately are NOT part of this repository's
+  source; each retains its own upstream license and is bundled as a separate
+  program by the image/bundle builder:
+  - Trivy (Apache-2.0) — vuln-scanner optional component (scripts/fetch-trivy.sh)
+  - Lynis (GPL-3.0) — baseline-scanner optional component (scripts/fetch-lynis.sh)
+  - Prometheus exporters (Apache-2.0) — exporter-bridge optional components
+    (scripts/fetch-exporters.sh)
+
+- Go dependencies: see each module's go.sum for the full list.
+  Each Go module retains its original upstream license; this project does
+  not re-license them. When redistributed as part of plugin binaries, the
+  combined work is offered under GPL v2 (this LICENSE), without altering
+  the upstream module licenses.

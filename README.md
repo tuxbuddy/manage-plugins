@@ -90,3 +90,7 @@ cd os-monitor && go test ./... -count=1
 - **bpf2go 绑定**：`ebpf-sensor` 下 `go generate ./...` 后无 diff / 无未跟踪产物。
 
 提交信息沿用仓内约定（如 `feat(plugin): ...`、`fix(plugin): ...`、`chore(deps): ...`）。新增目录/模块/指标时请同步更新 CI 矩阵、`Makefile` 与 `docs/metrics-help.csv`。
+
+## 许可证
+
+本项目采用 **GNU General Public License v2.0 only**（SPDX: `GPL-2.0-only`，见 [`LICENSE`](./LICENSE)）。自 `tuxbuddy/manage-agent` 的 `plugins/` 目录拆出并源自 OpenCloudOS OCManager / ocm-agent（GPL-2.0）的归属声明、第三方组件与同步数据说明见 [`NOTICE`](./NOTICE)。
