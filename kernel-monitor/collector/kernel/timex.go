@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // adjtimex(2) status 位（linux/timex.h；本地定义以保持纯函数跨平台可测）。

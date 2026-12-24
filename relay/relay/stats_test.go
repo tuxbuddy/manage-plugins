@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/relay"
+	"github.com/tuxbuddy/manage-plugins/relay/relay"
 )
 
 // TestChainStatsOpenResultsAndBytes 锁定运行态自观测数据源（manage-agent#102）：

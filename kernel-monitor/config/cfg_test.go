@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // TestBuildFilter_DefaultWhitelistAnchored 默认白名单按**精确字段**生效：

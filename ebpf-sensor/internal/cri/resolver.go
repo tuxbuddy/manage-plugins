@@ -362,13 +362,13 @@ func (r *Resolver) Status() map[string]any {
 		pidSource = "proc-direct"
 	}
 	out := map[string]any{
-		"enabled":        r.Enabled(),
-		"pid_source":     pidSource,
-		"cached":         len(r.byContainer),
-		"cached_ok":      okCount,
-		"refresh_after":  r.RefreshAfter.Seconds(),
-		"entry_ttl":      r.EntryTTL.Seconds(),
-		"negative_ttl":   r.NegativeTTL.Seconds(),
+		"enabled":       r.Enabled(),
+		"pid_source":    pidSource,
+		"cached":        len(r.byContainer),
+		"cached_ok":     okCount,
+		"refresh_after": r.RefreshAfter.Seconds(),
+		"entry_ttl":     r.EntryTTL.Seconds(),
+		"negative_ttl":  r.NegativeTTL.Seconds(),
 	}
 	if idx, ok := r.pathSrc.(*CgroupPathIndex); ok {
 		out["cgroup_paths"] = idx.Len()

@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/containerattr"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/sdk/containerattr"
 )
 
 // Scan 在 container_attribution.enabled=true 时扫描 cgroup 树，返回

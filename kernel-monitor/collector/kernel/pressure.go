@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/attrib"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/utils"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/attrib"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/utils"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // DefaultPressure 是 PSI 过滤键的默认白名单（全集）：键形态

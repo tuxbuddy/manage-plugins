@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/attrib"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/utils"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/attrib"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/utils"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // delayResources 是 8 资源枚举（有界；字典行同批维护）：对齐内核

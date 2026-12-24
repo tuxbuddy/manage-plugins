@@ -34,9 +34,9 @@ const (
 
 // HwmonTemp 是一个温度传感器（毫摄氏度 + 可选 sysfs 阈值）。
 type HwmonTemp struct {
-	Input     string // "temp1"
-	Label     string // temp1_label（缺省用 Input）
-	MilliC    int64
+	Input      string // "temp1"
+	Label      string // temp1_label（缺省用 Input）
+	MilliC     int64
 	MaxMilliC  *int64 // temp*_max（缺省 nil）
 	CritMilliC *int64 // temp*_crit（缺省 nil）
 }
@@ -70,11 +70,11 @@ type HwmonResult struct {
 }
 
 var (
-	hwmonDirRe   = regexp.MustCompile(`^hwmon\d+$`)
-	tempInputRe  = regexp.MustCompile(`^(temp\d+)_input$`)
-	inInputRe    = regexp.MustCompile(`^(in\d+)_input$`)
-	fanInputRe   = regexp.MustCompile(`^(fan\d+)_input$`)
-	nvmeCtrlRe   = regexp.MustCompile(`^nvme\d+$`)
+	hwmonDirRe  = regexp.MustCompile(`^hwmon\d+$`)
+	tempInputRe = regexp.MustCompile(`^(temp\d+)_input$`)
+	inInputRe   = regexp.MustCompile(`^(in\d+)_input$`)
+	fanInputRe  = regexp.MustCompile(`^(fan\d+)_input$`)
+	nvmeCtrlRe  = regexp.MustCompile(`^nvme\d+$`)
 )
 
 // collectHwmon 读取 hwmon class 树（root 形如 /sys/class/hwmon）。

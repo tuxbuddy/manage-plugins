@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // latestMetricsBySeries 在每个序列（指标名 + 标签集）内只保留时间戳最新的一条。

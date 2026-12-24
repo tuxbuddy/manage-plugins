@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/bridge"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/bridge"
 )
 
 // TestLoadShippedConfig 加载与插件同仓交付的 app.conf.yml + conf/*.yml，

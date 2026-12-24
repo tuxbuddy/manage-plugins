@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
 )
 
 // zoneinfoFixtureLine 把白名单字段名还原为 zoneinfo 行形态（pages_free 在

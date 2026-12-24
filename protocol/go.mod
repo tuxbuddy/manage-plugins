@@ -1,4 +1,4 @@
-module github.com/tuxbuddy/manage-agent/plugins/protocol
+module github.com/tuxbuddy/manage-plugins/protocol
 
 go 1.27.0
 

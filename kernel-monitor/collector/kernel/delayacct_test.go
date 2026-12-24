@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
 )
 
 // TestTaskstatsLayoutOffsets 锚定 struct taskstats 成员偏移（与 clang

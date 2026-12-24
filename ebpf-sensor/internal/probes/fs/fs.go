@@ -44,9 +44,9 @@ import (
 	"github.com/cilium/ebpf/link"
 	"github.com/cilium/ebpf/ringbuf"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 //go:generate bash ../../../bpf-generate.sh fs bpf/fs_kern.c

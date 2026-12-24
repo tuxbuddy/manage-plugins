@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
 )
 
 // fixtureMountinfo 是真实形态的 /proc/self/mountinfo 夹具（含可选字段、
@@ -216,7 +216,7 @@ func TestBuildFsHealthMetrics_Cap(t *testing.T) {
 }
 
 // TestBuildFsHealthMetrics_NoTruncationNoMetric 未截断时不产出截断指标
-//（不造 0 序列）。
+// （不造 0 序列）。
 func TestBuildFsHealthMetrics_NoTruncationNoMetric(t *testing.T) {
 	entries := ParseMountinfo(fixtureMountinfo)
 	metrics := BuildFsHealthMetrics(entries, statfsFixture, 64, 1)

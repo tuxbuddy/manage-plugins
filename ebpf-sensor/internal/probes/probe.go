@@ -19,9 +19,9 @@ import (
 
 	"github.com/cilium/ebpf"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/budget"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/budget"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
 )
 
 // Emitter 是探针输出事件的窄接口（internal/emit.Emitter 满足它，测试可用假件）。

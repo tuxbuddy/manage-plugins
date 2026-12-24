@@ -73,10 +73,10 @@ func TestCollectHwmonEmptyTree(t *testing.T) {
 func TestTempThresholds(t *testing.T) {
 	max := func(v int64) *int64 { return &v }
 	cases := []struct {
-		name          string
-		sensor        HwmonTemp
-		wantWarn      float64
-		wantCrit      float64
+		name     string
+		sensor   HwmonTemp
+		wantWarn float64
+		wantCrit float64
 	}{
 		{"无阈值文件走缺省", HwmonTemp{}, 70, 85},
 		{"仅 max：warn=crit=max", HwmonTemp{MaxMilliC: max(100000)}, 100, 100},

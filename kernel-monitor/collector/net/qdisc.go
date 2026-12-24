@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // Qdisc 指标（manage-agent#85，对齐华佗 netdev_qdisc 口径）：

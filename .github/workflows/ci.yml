@@ -1,0 +1,115 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # 每个插件 / 共享库都是独立 Go module：矩阵逐个覆盖 build / vet /
+  # test -race，外加 linux/arm64 交叉编译检查（产品目标平台含国产 ARM
+  # 服务器）。注意：新增模块时必须同步加进下面的 module 列表。
+  modules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [protocol, sdk, bpfevent, policy, sample, os-monitor, sysinfo-collector, kernel-monitor, kmsg-monitor, exporter-bridge, relay, disk-health, vuln-scanner, baseline-scanner, ebpf-sensor]
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache-dependency-path: ${{ matrix.module }}/go.sum
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Tests (race)
+        run: go test -race ./... -count=1
+      - name: Cross-compile linux/arm64 (CGO_ENABLED=0)
+        run: GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build ./...
+
+  # 打包契约：`make build` 产出的 bin/{plugins,plugin-conf} 布局必须满足
+  # 宿主 manage-agent（Dockerfile / scripts/build-tar.sh）的直接消费约定。
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ebpf-sensor/go.mod
+          cache-dependency-path: ebpf-sensor/go.sum
+      - name: Build plugin bundle
+        run: make build
+      - name: Assert bundle layout
+        run: |
+          set -euo pipefail
+          for b in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge relay vuln_scanner baseline_scanner disk_health ebpf_sensor; do
+            test -x "bin/plugins/$b/$b" || { echo "missing bin/plugins/$b/$b"; exit 1; }
+          done
+          for y in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge vuln_scanner baseline_scanner disk_health ebpf_sensor; do
+            test -f "bin/plugin-conf/$y.yml" || { echo "missing bin/plugin-conf/$y.yml"; exit 1; }
+          done
+          test -f bin/plugin-conf/relay.yaml
+          echo "bundle layout OK"
+
+  # 契约漂移门禁：vendored 黄金向量必须与 system-monitor main 一致。
+  contract-vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sync golden vectors from system-monitor main
+        run: ./scripts/sync-bpf-event-vectors.sh main
+      - name: Vendored vectors must match upstream main
+        run: git diff --exit-code -- bpfevent/testdata/bpf-event-vectors.json
+      - name: SOURCE.md must record the vendored sha256
+        run: |
+          recorded=$(awk -F'|' '/sha256/ {gsub(/[ \t]/,"",$3); print $3}' bpfevent/testdata/SOURCE.md)
+          actual=$(sha256sum bpfevent/testdata/bpf-event-vectors.json | awk '{print $1}')
+          if [ "$recorded" != "$actual" ]; then
+            echo "SOURCE.md 记录的 sha256 与实际文件不一致：recorded=$recorded actual=$actual"
+            exit 1
+          fi
+          echo "sha256 对账通过：$actual"
+
+  # bpf2go 生成代码防漂移：重跑 bpf-generate.sh（go generate），
+  # git diff/status 拦截「改了 .bpf.c 漏提交生成产物」。
+  bpf-bindings-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ebpf-sensor/go.mod
+          cache-dependency-path: ebpf-sensor/go.sum
+      - name: 安装 clang（BPF 后端）与 llvm-strip
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang llvm
+          clang --version | head -1
+      - name: 断言 clang 具备 BPF 目标（防 bpf-generate 静默跳过导致假绿）
+        run: echo 'int main(){}' | clang -target bpf -c -x c -o /dev/null -
+      - name: 重新生成 BPF Go 绑定
+        working-directory: ebpf-sensor
+        run: go generate ./...
+      - name: git diff/status 校验生成代码已提交
+        run: |
+          set -euo pipefail
+          git diff --exit-code \
+            || { echo "::error::检测到 bpf2go 生成代码漂移：修改 .bpf.c 后未重新生成并提交生成产物（*_bpfel/_bpfeb 的 .go 与 .o）。请在 ebpf-sensor 下运行 go generate ./... 后一并提交"; git diff --stat; exit 1; }
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::生成产物有未跟踪/未提交的新文件（git diff 抓不到新增文件，这里兜底）"
+            git status --porcelain
+            exit 1
+          fi
+          echo "bpf 绑定无漂移"

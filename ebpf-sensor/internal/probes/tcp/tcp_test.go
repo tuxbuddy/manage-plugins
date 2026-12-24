@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
 )
 
 // fakeEmitter 捕获探针发射的全部记录。
@@ -276,9 +276,9 @@ func tcpContainerFixture() fixtureEnricher {
 func retransWindow() windowStats {
 	end := time.Date(2026, 12, 13, 10, 0, 0, 0, time.UTC)
 	return windowStats{
-		WindowStart: end.Add(-15 * time.Second),
-		WindowEnd:   end,
-		Counters:    tcpTcpCounters{Retrans: 9},
+		WindowStart:  end.Add(-15 * time.Second),
+		WindowEnd:    end,
+		Counters:     tcpTcpCounters{Retrans: 9},
 		ConnectSlots: make([]uint64, histolog.MaxSlots),
 		RttSlots:     make([]uint64, histolog.MaxSlots),
 		RetransTop: []tgidCount{

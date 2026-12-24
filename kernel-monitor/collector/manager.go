@@ -3,14 +3,14 @@ package collector
 import (
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/logger"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/io"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/kernel"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/net"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/io"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/kernel"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/net"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // 采集器级自观测指标名（manage-agent#75，kernel-monitor 侧同口径）：

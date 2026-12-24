@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/utils"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/utils"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // softnet 列映射（/proc/net/softnet_stat，16 进制列）：

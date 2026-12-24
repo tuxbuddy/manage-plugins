@@ -54,10 +54,10 @@ import (
 	"github.com/cilium/ebpf/link"
 	"golang.org/x/sys/unix"
 
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 // Name 是探针标识。

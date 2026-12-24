@@ -134,10 +134,10 @@ func (m *Manager) Path() string {
 
 // State 是当前租约状态快照。
 type State struct {
-	Held     bool   // 被有效持有（未过期且持有者存活、身份一致）
-	Occupied bool   // 文件存在但按存活/过期规则已失效（可回收）
-	Missing  bool   // 无租约文件
-	Stale    bool   // JSON 损坏
+	Held     bool // 被有效持有（未过期且持有者存活、身份一致）
+	Occupied bool // 文件存在但按存活/过期规则已失效（可回收）
+	Missing  bool // 无租约文件
+	Stale    bool // JSON 损坏
 	// Degraded 表示存活判定退化为「仅 pid」（租约缺 starttime 或 /proc
 	// 不可读）：当前保守视为持有，但无法防御 PID 复用。
 	Degraded bool

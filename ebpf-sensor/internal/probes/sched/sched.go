@@ -29,10 +29,10 @@ import (
 	"github.com/cilium/ebpf/link"
 	"golang.org/x/sys/unix"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 //go:generate bash ../../../bpf-generate.sh sched bpf/sched_kern.c

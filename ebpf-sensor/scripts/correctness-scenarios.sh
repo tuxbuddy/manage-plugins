@@ -136,8 +136,8 @@ command -v python3 >/dev/null 2>&1 || die "需要 python3 做数值对账"
 if [ -z "$SENSOR_BIN" ]; then
 	if command -v ebpf_sensor >/dev/null 2>&1; then
 		SENSOR_BIN="$(command -v ebpf_sensor)"
-	elif [ -x "$(dirname "$0")/../../../bin/plugins/ebpf_sensor/ebpf_sensor" ]; then
-		SENSOR_BIN="$(cd "$(dirname "$0")/../../.." && pwd)/bin/plugins/ebpf_sensor/ebpf_sensor"
+	elif [ -x "$(dirname "$0")/../../bin/plugins/ebpf_sensor/ebpf_sensor" ]; then
+		SENSOR_BIN="$(cd "$(dirname "$0")/../.." && pwd)/bin/plugins/ebpf_sensor/ebpf_sensor"
 	fi
 fi
 [ -n "$SENSOR_BIN" ] && [ -x "$SENSOR_BIN" ] || die "找不到 ebpf_sensor（设 SENSOR_BIN=路径）"

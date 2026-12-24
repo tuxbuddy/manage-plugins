@@ -40,7 +40,7 @@
   `netstat` / `sockstat` / `tcp_memory` 在宿主行之外增容器行（指标名插
   `container` 段，如 `kernel_monitor.container.memory_events.oom_kill`）；
   `pressure.enabled=true` 时 `pressure` 同批输出容器 PSI 行。
-- 标签逐字对齐 os-monitor #69 共享归属引擎（`plugins/sdk/containerattr`）：
+- 标签逐字对齐 os-monitor #69 共享归属引擎（`sdk/containerattr`）：
   `container_id`，可归属时附 `pod_uid` / `container_qos` / `container_runtime`；
   `container_name/hostname/namespace` 需 CRI 元数据，cgroup 路径不伪造。
 - 数据源：`memory.events` / `*.pressure` 取容器 cgroup v2 目录（v1 缺席不伪造）；

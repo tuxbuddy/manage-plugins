@@ -3,8 +3,8 @@ package main
 import (
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 )
 
 // lastLoginCommands 是查询用户最近登录记录的命令，按顺序尝试。

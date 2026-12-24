@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/bridge"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/bridge"
 )
 
 // TestLoadInlineExporters 校验 app.conf.yml 内联 exporters 形态与缺省值补齐

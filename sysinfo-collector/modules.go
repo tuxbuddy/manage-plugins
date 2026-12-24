@@ -3,7 +3,7 @@ package main
 import (
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // GetModules 获取内核模块

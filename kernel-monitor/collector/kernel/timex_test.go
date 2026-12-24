@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
 )
 
 func newTimexTaskAt(read func() (TimexState, error)) *TimexTask {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
 )
 
 // fixtureNetDevDir 生成 /sys/class/net 夹具：

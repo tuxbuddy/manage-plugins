@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/utils"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/utils"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // DefaultNumaMeminfoFields 是 node*/meminfo 的默认白名单（#94 D1-A）：

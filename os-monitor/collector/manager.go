@@ -3,21 +3,21 @@ package collector
 import (
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/logger"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/container"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/cpu"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/disk"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/memory"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/net"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/container"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/cpu"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/disk"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/memory"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/net"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // 采集器级自观测指标名（manage-agent#75）：集中定义，字典对账
-//（dictionary_test.go）与单测引用同一来源，避免名字漂移。
+// （dictionary_test.go）与单测引用同一来源，避免名字漂移。
 const (
 	// MetricCollectorDuration 单次采集耗时（秒），tags: collector。
 	MetricCollectorDuration = "os_monitor.collector.duration_seconds"

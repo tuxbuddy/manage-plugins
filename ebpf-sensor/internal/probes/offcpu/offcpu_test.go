@@ -10,9 +10,9 @@ import (
 
 	"github.com/cilium/ebpf"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
 )
 
 // ---- Top-K ----

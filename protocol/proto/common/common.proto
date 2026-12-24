@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.common;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/common";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/common";
 
 // AgentIdentity contains the identity information of an agent.
 message AgentIdentity {

@@ -1,11 +1,11 @@
-module github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector
+module github.com/tuxbuddy/manage-plugins/sysinfo-collector
 
 go 1.27.0
 
 require (
 	github.com/shirou/gopsutil/v3 v3.24.5
-	github.com/tuxbuddy/manage-agent/plugins/protocol v0.0.0
-	github.com/tuxbuddy/manage-agent/plugins/sdk v0.0.0
+	github.com/tuxbuddy/manage-plugins/protocol v0.1.0
+	github.com/tuxbuddy/manage-plugins/sdk v0.1.0
 	gopkg.in/ini.v1 v1.68.0
 )
 
@@ -22,6 +22,8 @@ require (
 )
 
 replace (
-	github.com/tuxbuddy/manage-agent/plugins/protocol => ../protocol
-	github.com/tuxbuddy/manage-agent/plugins/sdk => ../sdk
+	github.com/tuxbuddy/manage-plugins/bpfevent => ../bpfevent
+	github.com/tuxbuddy/manage-plugins/policy => ../policy
+	github.com/tuxbuddy/manage-plugins/protocol => ../protocol
+	github.com/tuxbuddy/manage-plugins/sdk => ../sdk
 )

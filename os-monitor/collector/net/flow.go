@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/utils"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/utils"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // FlowTask 网络流量采集任务

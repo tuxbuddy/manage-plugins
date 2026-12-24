@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.command;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/command";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/command";
 
 // ConfigMode selects how configuration is delivered to the agent.
 enum ConfigMode {

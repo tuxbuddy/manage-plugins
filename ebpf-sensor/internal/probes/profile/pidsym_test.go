@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
 )
 
 // buildSampleRecordPIDTID 构造 PERF_SAMPLE_IP|TID|CALLCHAIN|CPU 记录字节

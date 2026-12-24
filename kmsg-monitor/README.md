@@ -45,7 +45,7 @@
 - **OOM**（`Out of memory` / `invoked oom-killer`）→ ebpf-sensor OOM 探针
   已覆盖（`memory.oom`）。
 
-共享 kmsg 读取器：`plugins/sdk/kmsg`（裸 syscall `O_NONBLOCK` + 有界
+共享 kmsg 读取器：`sdk/kmsg`（裸 syscall `O_NONBLOCK` + 有界
 lookback/条数/字节纪律；不能走 `os.File.Read` 的 Go poller 坑位说明见包
 注释）——disk-health 与本插件共用同一实现。
 

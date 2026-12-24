@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
 )
 
 // TestWriteResponseUsesOpenTimeout：OPEN 应答帧写阻塞上限收口到节点 open_timeout（不再是固定 5s）。

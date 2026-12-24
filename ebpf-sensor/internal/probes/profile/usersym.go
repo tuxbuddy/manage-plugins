@@ -40,7 +40,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
 )
 
 // IO 钩子：测试注入 fixture；生产读 /proc/<pid>/maps 与真实 ELF。

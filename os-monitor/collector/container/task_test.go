@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // fx 是一对注入的 cgroup/proc fixture 根。

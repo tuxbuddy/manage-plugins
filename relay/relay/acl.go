@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
 )
 
 // authorizeOpen 按节点配置的 ACL 规则裁决一次 OPEN：deny 规则优先，命中任一

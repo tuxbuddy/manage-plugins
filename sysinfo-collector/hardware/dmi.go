@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // dmiIDPath 是内核导出的 DMI（SMBIOS）字符串的 sysfs 目录。

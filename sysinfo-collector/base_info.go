@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"github.com/shirou/gopsutil/v3/host"
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/osinfo"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/osinfo"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 	"gopkg.in/ini.v1"
 )
 

@@ -1,6 +1,6 @@
 # 插件开发指引
 
-本文档基于 `plugins/sample` 示例插件，介绍如何在 `manage-agent` 体系下从 0 编写并运行一个最小可用的采集插件。示例代码 40+ 行，只包含"构造指标 → 推送给 agent"这一条主链路，非常适合作为新插件的起步模板。
+本文档基于 `sample` 示例插件，介绍如何在 `manage-agent` 体系下从 0 编写并运行一个最小可用的采集插件。示例代码 40+ 行，只包含"构造指标 → 推送给 agent"这一条主链路，非常适合作为新插件的起步模板。
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
 ## 2. 目录结构
 
 ```
-plugins/sample/
+sample/
 ├── go.mod       # 插件独立的 Go module
 ├── go.sum       # 依赖校验和
 ├── main.go      # 入口，构造数据并调用 SDK 推送
@@ -47,14 +47,14 @@ plugins/sample/
 [go.mod](./go.mod) 的核心内容：
 
 ```go
-module sample
+module github.com/tuxbuddy/manage-plugins/sample
 
 go 1.27.0
 
 require (
-   github.com/tuxbuddy/manage-agent/plugins/protocol v0.0.0
-   github.com/tuxbuddy/manage-agent/plugins/sdk v0.0.0 // indirect
-   google.golang.org/protobuf v1.36.11 // indirect
+   github.com/tuxbuddy/manage-plugins/protocol v0.1.0
+   github.com/tuxbuddy/manage-plugins/sdk v0.1.0
+   google.golang.org/protobuf v1.36.12 // indirect
 )
 ```
 
@@ -62,8 +62,8 @@ require (
 
 | 依赖 | 用途 |
 | --- | --- |
-| `github.com/tuxbuddy/manage-agent/plugins/sdk` | 插件 → agent 的推送 SDK，封装了协议帧、压缩、socket 发送 |
-| `github.com/tuxbuddy/manage-agent/plugins/protocol` | 提供 `agent.MetricsData` / `agent.MetricGroup` / `agent.Metric` 等 protobuf 类型 |
+| `github.com/tuxbuddy/manage-plugins/sdk` | 插件 → agent 的推送 SDK，封装了协议帧、压缩、socket 发送 |
+| `github.com/tuxbuddy/manage-plugins/protocol` | 提供 `agent.MetricsData` / `agent.MetricGroup` / `agent.Metric` 等 protobuf 类型 |
 
 ---
 
@@ -186,11 +186,11 @@ func Push(pluginName string, data []byte) error
 
 ## 7. 编写一个新插件的推荐步骤
 
-1. 在 `plugins/` 下新建目录，如 `plugins/my-plugin/`。
+1. 在本仓根下新建目录，如 `my-plugin/`（独立仓库的插件则可放在任意目录）。
 2. 在该目录执行 `go mod init <module-name>`（可自定义 module 名，无需和目录名一致）。
-3. 在 `require` 中加入以下两个依赖：
-   - `github.com/tuxbuddy/manage-agent/plugins/sdk`
-   - `github.com/tuxbuddy/manage-agent/plugins/protocol`
+3. 在 `require` 中加入以下两个依赖（截至 v0.1.0，发布模块直接用版本号即可，无需 replace；在本仓内开发时可像 `sample/go.mod` 那样加 `replace ... => ../sdk`、`=> ../protocol` 指向本地目录）：
+   - `github.com/tuxbuddy/manage-plugins/sdk v0.1.0`
+   - `github.com/tuxbuddy/manage-plugins/protocol v0.1.0`
 4. 编写 `main.go`：
    - 定期（例如 `time.Ticker`）或按事件触发采集逻辑；
    - 把采集结果按 `MetricsData → MetricGroup → Metric` 组织；
@@ -208,8 +208,8 @@ import (
     "fmt"
     "time"
 
-    "github.com/tuxbuddy/manage-agent/plugins/sdk"
-    "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+    "github.com/tuxbuddy/manage-plugins/sdk"
+    "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 const (
@@ -350,8 +350,8 @@ version: v1.0.0
 
 ## 10. 参考
 
-- 示例插件源码：[plugins/sample/main.go](../sample/main.go)
-- 示例插件配置：[plugins/sample/sample.yml](../sample/sample.yml)
-- 推送 SDK：[plugins/sdk/push.go](../sdk/push.go)
-- 插件管理器：[internal/plugin/plugin.go](../../internal/plugin/plugin.go)、[internal/plugin/manager.go](../../internal/plugin/manager.go)
-- 更完整的插件范例：`plugins/os-monitor/`、`plugins/sysinfo-collector/`
+- 示例插件源码：[sample/main.go](../sample/main.go)
+- 示例插件配置：[sample/sample.yml](../sample/sample.yml)
+- 推送 SDK：[sdk/push.go](../sdk/push.go)
+- 插件管理器（宿主仓）：[manage-agent internal/plugin/plugin.go](https://github.com/tuxbuddy/manage-agent/blob/main/internal/plugin/plugin.go)、[internal/plugin/manager.go](https://github.com/tuxbuddy/manage-agent/blob/main/internal/plugin/manager.go)
+- 更完整的插件范例：`os-monitor/`、`sysinfo-collector/`

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
 )
 
 // issueIdentity 签发带自定义 CN 与 relay SAN URI 的节点证书，返回证书/私钥/序列号。

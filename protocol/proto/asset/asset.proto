@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.asset;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/asset";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/asset";
 
 import "common/common.proto";
 

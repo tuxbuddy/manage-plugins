@@ -42,11 +42,11 @@ import (
 	"github.com/cilium/ebpf/link"
 	"golang.org/x/sys/unix"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/cri"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/cri"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 // Name 是探针标识（与 features.DefaultRequirements 一致）。
@@ -54,10 +54,10 @@ const Name = "irq_wakeup"
 
 // 契约 kind。
 const (
-	KindHardIRQ  = "irq.hardirq"
-	KindSoftIRQ  = "irq.softirq"
-	KindWake     = "sched.wakeup_latency"
-	KindMigr     = "sched.migrations"
+	KindHardIRQ = "irq.hardirq"
+	KindSoftIRQ = "irq.softirq"
+	KindWake    = "sched.wakeup_latency"
+	KindMigr    = "sched.migrations"
 )
 
 const (
@@ -296,8 +296,8 @@ type migEntry struct {
 type window struct {
 	WindowStart, WindowEnd time.Time
 
-	IrqAggs    map[uint32]aggStat
-	IrqKeys    []uint32
+	IrqAggs     map[uint32]aggStat
+	IrqKeys     []uint32
 	SoftirqAggs map[uint32]aggStat
 	SoftirqKeys []uint32
 	IrqCounters struct {
@@ -308,19 +308,19 @@ type window struct {
 		OutOfRange   uint64 // irq≥256/vec≥32 不入直方图（#48：对账差值可解释）
 	}
 
-	WakeHist []uint64
-	WakeProcs map[uint32]wakeProc
-	WakeKeys []uint32
-	Migs     map[uint32]migEntry
-	MigKeys  []uint32
+	WakeHist     []uint64
+	WakeProcs    map[uint32]wakeProc
+	WakeKeys     []uint32
+	Migs         map[uint32]migEntry
+	MigKeys      []uint32
 	WakeCounters struct {
-		Wakeups       uint64
-		LocalWakeups  uint64
-		Recorded      uint64
-		NoStart       uint64
-		Truncated     uint64
-		StartFull     uint64
-		Migrations    uint64
+		Wakeups      uint64
+		LocalWakeups uint64
+		Recorded     uint64
+		NoStart      uint64
+		Truncated    uint64
+		StartFull    uint64
+		Migrations   uint64
 	}
 	OrphanPIDs     []uint32
 	OrphansCleaned uint64
@@ -592,29 +592,29 @@ func (p *Probe) emit(w window) error {
 	we := w.WindowEnd.UTC().Format(timeLayout)
 
 	_ = p.em.EmitSensorRecord("irq.stats", map[string]any{
-		"probe":           Name,
-		"window_start":    ws,
-		"window_end":      we,
-		"window_s":        windowS,
-		"entries":         w.IrqCounters.Entries,
-		"exits":           w.IrqCounters.Exits,
-		"exits_no_start":  w.IrqCounters.ExitsNoStart,
-		"truncated":       w.IrqCounters.Truncated,
-		"out_of_range":    w.IrqCounters.OutOfRange,
-		"degraded":        w.Degraded,
-	})
-	_ = p.em.EmitSensorRecord("wake.stats", map[string]any{
 		"probe":          Name,
 		"window_start":   ws,
 		"window_end":     we,
 		"window_s":       windowS,
-		"wakeups":        w.WakeCounters.Wakeups,
-		"local_wakeups":  w.WakeCounters.LocalWakeups,
-		"remote_wakeups": w.WakeCounters.Recorded,
-		"no_start":       w.WakeCounters.NoStart,
-		"truncated":      w.WakeCounters.Truncated,
-		"start_full":     w.WakeCounters.StartFull,
-		"migrations":     w.WakeCounters.Migrations,
+		"entries":        w.IrqCounters.Entries,
+		"exits":          w.IrqCounters.Exits,
+		"exits_no_start": w.IrqCounters.ExitsNoStart,
+		"truncated":      w.IrqCounters.Truncated,
+		"out_of_range":   w.IrqCounters.OutOfRange,
+		"degraded":       w.Degraded,
+	})
+	_ = p.em.EmitSensorRecord("wake.stats", map[string]any{
+		"probe":           Name,
+		"window_start":    ws,
+		"window_end":      we,
+		"window_s":        windowS,
+		"wakeups":         w.WakeCounters.Wakeups,
+		"local_wakeups":   w.WakeCounters.LocalWakeups,
+		"remote_wakeups":  w.WakeCounters.Recorded,
+		"no_start":        w.WakeCounters.NoStart,
+		"truncated":       w.WakeCounters.Truncated,
+		"start_full":      w.WakeCounters.StartFull,
+		"migrations":      w.WakeCounters.Migrations,
 		"orphans_cleaned": w.OrphansCleaned,
 	})
 

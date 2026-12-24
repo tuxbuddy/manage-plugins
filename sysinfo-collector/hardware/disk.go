@@ -7,7 +7,7 @@ import (
 	"strings"
 	"syscall"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // getDisk 读取 /proc/mounts 并对每个挂载点调用 statfs 系统调用，

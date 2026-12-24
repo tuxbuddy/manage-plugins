@@ -377,7 +377,7 @@ func TestIsSDKVersionSupported(t *testing.T) {
 	if IsSDKVersionSupported(0) {
 		t.Errorf("legacy 0 must not pass as a negotiated version")
 	}
-	if IsSDKVersionSupported(MinSupportedSDKVersion - 1) || IsSDKVersionSupported(MaxSupportedSDKVersion + 1) {
+	if IsSDKVersionSupported(MinSupportedSDKVersion-1) || IsSDKVersionSupported(MaxSupportedSDKVersion+1) {
 		t.Errorf("out-of-range versions must not pass")
 	}
 }

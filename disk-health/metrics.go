@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // DeviceResult 是单设备采集与评估结论。

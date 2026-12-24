@@ -3,7 +3,7 @@ package oom
 import (
 	"github.com/cilium/ebpf"
 
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 // WalkResources 实现开销自观测的资源遍历（manage-agent#83）：持锁快照当前

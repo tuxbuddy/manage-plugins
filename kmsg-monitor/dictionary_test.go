@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/kmsg"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/kmsg"
 )
 
 // dictionaryPath 是采集面指标字典（manage-agent#76）在本模块内的相对路径：
-// plugins/kmsg-monitor → 仓库根 docs/metrics-help.csv。
-const dictionaryPath = "../../docs/metrics-help.csv"
+// kmsg-monitor → 仓库根 docs/metrics-help.csv。
+const dictionaryPath = "../docs/metrics-help.csv"
 
 // dictionaryHeader 是字典 CSV 的固定表头（列契约，manage-service metricMeta
 // 按此消费：unit → 单位，name_zh → 显示名，description_zh → 描述，

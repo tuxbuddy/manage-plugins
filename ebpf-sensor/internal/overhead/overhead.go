@@ -27,7 +27,7 @@ import (
 
 	"github.com/cilium/ebpf"
 
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/budget"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/budget"
 )
 
 const (

@@ -88,15 +88,15 @@ func ssgDatastreamCandidates(id, versionID string) []string {
 	}
 	// 发行版 → [全名, 短名]（短名按 ComplianceAsCode 产品命名实测补齐）。
 	shortByDistro := map[string][]string{
-		"rhel":       {"rhel"},
-		"centos":     {"centos"},
-		"rocky":      {"rocky", "rl"},
-		"almalinux":  {"almalinux", "al"},
-		"ol":         {"ol"},
-		"openeuler":  {"openeuler"},
+		"rhel":        {"rhel"},
+		"centos":      {"centos"},
+		"rocky":       {"rocky", "rl"},
+		"almalinux":   {"almalinux", "al"},
+		"ol":          {"ol"},
+		"openeuler":   {"openeuler"},
 		"opencloudos": {"opencloudos"},
-		"anolis":     {"anolisos"},
-		"anolisos":   {"anolisos"},
+		"anolis":      {"anolisos"},
+		"anolisos":    {"anolisos"},
 	}
 	var names []string
 	if id == "ubuntu" {

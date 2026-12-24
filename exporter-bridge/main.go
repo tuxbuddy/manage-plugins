@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/bridge"
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/logger"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/bridge"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/logger"
 )
 
 // setWorkingDir 将当前进程工作目录切换为可执行文件所在目录，

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/baseline-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/baseline-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 	"google.golang.org/protobuf/encoding/protowire"
 )
 

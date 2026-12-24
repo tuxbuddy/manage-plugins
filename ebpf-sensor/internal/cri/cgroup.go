@@ -1,14 +1,14 @@
 // Package cri 实现 eBPF 事件的容器/K8s 元数据只读富化（manage-agent#15）。
 //
 // 数据通路：
-//   1. /proc/<pid>/cgroup → cgroup 路径（v1/v2、systemd/docker 驱动、
-//      containerd/cri-o/docker 运行时目录形态）→ container_id + pod UID；
-//   2. 本地 CRI socket（containerd/cri-o/k3s）gRPC ListPodSandbox +
-//      ListContainers → container_id → {namespace, pod_name, container_name,
-//      pod_uid}（短 TTL 缓存，处理「事件先到、CRI 后同步」的窗口与短生命周期
-//      容器退出后的缓存回收）；
-//   3. 任一环节不可用（无 socket、无权限、解析失败）→ 如实返回“未解析”，
-//      事件不带容器标签，绝不猜测；非容器环境整体跳过（不报错刷屏）。
+//  1. /proc/<pid>/cgroup → cgroup 路径（v1/v2、systemd/docker 驱动、
+//     containerd/cri-o/docker 运行时目录形态）→ container_id + pod UID；
+//  2. 本地 CRI socket（containerd/cri-o/k3s）gRPC ListPodSandbox +
+//     ListContainers → container_id → {namespace, pod_name, container_name,
+//     pod_uid}（短 TTL 缓存，处理「事件先到、CRI 后同步」的窗口与短生命周期
+//     容器退出后的缓存回收）；
+//  3. 任一环节不可用（无 socket、无权限、解析失败）→ 如实返回“未解析”，
+//     事件不带容器标签，绝不猜测；非容器环境整体跳过（不报错刷屏）。
 //
 // 隐私与基数：标签只挂在已有 pid 维度的聚合输出上（Top-K），未解析即省略；
 // K8s API 查询不在本进程（控制面侧职责，#15 建议方案）。
@@ -24,16 +24,20 @@ import (
 
 // ContainerRef 是从 /proc/<pid>/cgroup 解析出的容器标识（可能只有部分字段）。
 type ContainerRef struct {
-	ID     string // 64-hex 容器 ID（运行时无关）
-	PodUID string // kubepods pod<UID> 中的 UID（可能为空）
+	ID      string // 64-hex 容器 ID（运行时无关）
+	PodUID  string // kubepods pod<UID> 中的 UID（可能为空）
 	Runtime string // containerd / crio / docker（识别来源，未知为空）
 }
 
 // cgroup v2 systemd 形态：
-//   0::/kubepods.slice/kubepods-pod<uid>.slice/cri-containerd-<id>.scope
-//   0::/kubepods.slice/kubepods-besteffort-pod<uid>.slice/crio-<id>.scope
+//
+//	0::/kubepods.slice/kubepods-pod<uid>.slice/cri-containerd-<id>.scope
+//	0::/kubepods.slice/kubepods-besteffort-pod<uid>.slice/crio-<id>.scope
+//
 // kind（kubelet systemd 驱动）实测 UID 内的连字符被转成下划线：
-//   kubelet-kubepods-burstable-pod632ae3d4_d7f5_4fb0_8a4f_ded92e4b3a71.slice
+//
+//	kubelet-kubepods-burstable-pod632ae3d4_d7f5_4fb0_8a4f_ded92e4b3a71.slice
+//
 // —— 因此 UID 字符类同时接受 - 与 _，解析后再归一化回连字符。
 var reV2ContainerScope = regexp.MustCompile(`(cri-containerd|crio|docker)-([0-9a-f]{64})\.scope`)
 var rePodUID = regexp.MustCompile(`kubepods[^/]*-pod([0-9a-f_-]{36})\.slice`)

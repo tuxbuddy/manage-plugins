@@ -3,8 +3,8 @@ package hardware
 import (
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 )
 
 // getBaseboard 通过 `dmidecode --type baseboard` 解析主板的厂商、型号、版本、序列号。

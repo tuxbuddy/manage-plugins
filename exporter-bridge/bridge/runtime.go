@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/logger"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // Runtime 是桥接底座的运行时：持有全部启用实例的抓取/拨测循环与子进程

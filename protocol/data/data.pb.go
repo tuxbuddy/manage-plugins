@@ -7,7 +7,7 @@
 package data
 
 import (
-	common "github.com/tuxbuddy/manage-agent/plugins/protocol/common"
+	common "github.com/tuxbuddy/manage-plugins/protocol/common"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"

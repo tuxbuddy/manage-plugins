@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/logger"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/logger"
 )
 
 // Supervisor 管理一个 exec 型 exporter 子进程（#96/#97）：

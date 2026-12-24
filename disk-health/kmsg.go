@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/kmsg"
+	"github.com/tuxbuddy/manage-plugins/sdk/kmsg"
 )
 
 // /dev/kmsg 兜底扫描（issue #44 第 4 条降级路径）：USB 桥接/RAID 后
@@ -161,14 +161,14 @@ func isIOErrorLine(text string) bool {
 }
 
 // kmsgTimestamp 解析 kmsg 头部时间戳（第 3 段，微秒）；解析实现在共享包
-//（kmsg.ParseTimestamp），别名保留供单测对账。
+// （kmsg.ParseTimestamp），别名保留供单测对账。
 func kmsgTimestamp(header string) (int64, bool) {
 	return kmsg.ParseTimestamp(header)
 }
 
 // uptimeSeconds 读 /proc/uptime（秒；与 kmsg 头部时间戳同源时钟）；失败
 // 返回 error（kmsg 窗口下界退化为全缓冲计数并显式标注）。实现落在共享包
-//（kmsg.UptimeSeconds）。
+// （kmsg.UptimeSeconds）。
 func uptimeSeconds() (float64, error) {
 	return kmsg.UptimeSeconds()
 }

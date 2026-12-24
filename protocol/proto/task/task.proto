@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.task;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/task";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/task";
 
 // KafkaRef 定位一条被写入消息队列的大结果（用于 >64KB 的结果溢出场景）。
 message KafkaRef {

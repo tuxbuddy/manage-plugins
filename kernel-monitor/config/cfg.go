@@ -4,8 +4,8 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 	"gopkg.in/yaml.v3"
 )
 

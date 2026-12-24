@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 )
 
 // getCPU 通过 lscpu 采集 CPU 架构、套接口、核心、型号、各级 cache 等信息，

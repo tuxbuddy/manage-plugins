@@ -6,8 +6,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 )
 
 // isPrintableSysctlValue 判断 sysctl 的 key 或 value 是否为可安全上报的字符串。

@@ -118,9 +118,12 @@ func checkCheckboxes(t *testing.T, readme []byte) {
 	// 平台项：证据存在性 ↔ 勾选状态。
 	for _, it := range PlatformItems {
 		seen, x := checked(it.Issue)
-		evidence := filepath.Join(repoRootOf(t), it.Evidence)
-		_, err := os.Stat(evidence)
-		implemented := err == nil
+		implemented := it.External
+		if !it.External {
+			evidence := filepath.Join(repoRootOf(t), it.Evidence)
+			_, err := os.Stat(evidence)
+			implemented = err == nil
+		}
 		if !seen {
 			t.Errorf("README 进度列表缺少平台项 #%d（%s）条目", it.Issue, it.Title)
 			continue
@@ -144,7 +147,12 @@ func checkCheckboxes(t *testing.T, readme []byte) {
 		pendingIssues[n] = true
 	}
 	for _, it := range PlatformItems {
-		if _, err := os.Stat(filepath.Join(repoRootOf(t), it.Evidence)); err == nil {
+		implemented := it.External
+		if !it.External {
+			_, err := os.Stat(filepath.Join(repoRootOf(t), it.Evidence))
+			implemented = err == nil
+		}
+		if implemented {
 			if pendingIssues[it.Issue] {
 				// 已在上面 implemented&&!x 分支报错，这里跳过避免重复。
 				delete(pendingIssues, it.Issue)

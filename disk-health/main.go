@@ -33,8 +33,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 // 插件标识与版本（与 disk_health.yml 保持一致）。

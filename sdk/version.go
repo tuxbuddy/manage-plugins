@@ -38,7 +38,7 @@ const (
 )
 
 // HandshakeMarker 是握手帧占用的保留插件名：握手帧与数据帧共用同一帧格式
-//（64 字节名字 + 4 字节大端长度 + 数据），名字字段固定为该标记，载荷是
+// （64 字节名字 + 4 字节大端长度 + 数据），名字字段固定为该标记，载荷是
 // HandshakeRequest / HandshakeResponse 的 JSON。旧 agent 不认识该标记，
 // 会把它当普通数据帧转发——客户端据此以「应答超时」识别旧 agent。
 const HandshakeMarker = "__sdk_handshake__"
@@ -140,12 +140,12 @@ type HandshakeResponse struct {
 // 的「实连」信息，供插件清单/状态上报合并（控制面据此发现声明与实连
 // 不一致的插件）。SDKVersion==0 表示旧版 SDK（连接上无握手帧，缺省兼容）。
 type Registration struct {
-	Plugin            string       `json:"plugin"`
-	SDKVersion        int          `json:"sdk_version"`
-	PluginVersion     string       `json:"plugin_version,omitempty"`
-	NegotiatedVersion int          `json:"negotiated_version,omitempty"`
+	Plugin            string        `json:"plugin"`
+	SDKVersion        int           `json:"sdk_version"`
+	PluginVersion     string        `json:"plugin_version,omitempty"`
+	NegotiatedVersion int           `json:"negotiated_version,omitempty"`
 	Capabilities      *Capabilities `json:"capabilities,omitempty"`
-	At                time.Time    `json:"at"`
+	At                time.Time     `json:"at"`
 }
 
 // IncompatibleSDKError 是握手被 agent 结构化拒绝时返回的错误：调用方应

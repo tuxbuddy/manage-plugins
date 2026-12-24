@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/vuln-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/vuln-scanner/config"
 	"google.golang.org/protobuf/encoding/protowire"
 )
 

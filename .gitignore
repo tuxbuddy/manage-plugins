@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+*.test
+
+# 本机构建产物（make build 缺省落 bin/）
+/bin/
+
+# 单模块本地 go build 产物
+/sample/sample
+/disk-health/disk-health

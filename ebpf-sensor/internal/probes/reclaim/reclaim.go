@@ -47,12 +47,12 @@ import (
 	"github.com/cilium/ebpf/link"
 	"golang.org/x/sys/unix"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/cri"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/cri"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 // Name 是探针标识（与 features.DefaultRequirements 一致）。
@@ -670,13 +670,13 @@ func (p *Probe) emit(w *window) error {
 			return err
 		}
 		labels := map[string]any{
-			"quality":         features.QualityValid,
-			"agent_id":        p.agentID,
-			"window_start":    ws,
-			"window_end":      we,
-			"window_s":        windowS,
-			"begins":          w.Begins,
-			"memcg_begins":    w.MemcgBegins,
+			"quality":      features.QualityValid,
+			"agent_id":     p.agentID,
+			"window_start": ws,
+			"window_end":   we,
+			"window_s":     windowS,
+			"begins":       w.Begins,
+			"memcg_begins": w.MemcgBegins,
 			// #63：本窗口回收走的是哪条入口（direct / memcg / mixed）——
 			// 两条入口的直方图是同一总体，路径拆分靠这个标签 + memcg_begins。
 			"scope":           reclaimScopeLabel(w.Begins, w.MemcgBegins),
@@ -703,16 +703,16 @@ func (p *Probe) emit(w *window) error {
 		"numeric_reason": reasonMode == false && !legacy,
 	}
 	if err := p.em.EmitSensorRecord("skb.stats", map[string]any{
-		"probe":          Name,
-		"window_start":   ws,
-		"window_end":     we,
-		"window_s":       windowS,
-		"drops":          w.Drops,
-		"reason_full":    w.ReasonFull,
-		"dev_full":       w.DevFull,
-		"reason_mode":    skbMode(reasonMode, legacy),
-		"sites":          len(w.SiteCounts),
-		"degraded":       degraded,
+		"probe":        Name,
+		"window_start": ws,
+		"window_end":   we,
+		"window_s":     windowS,
+		"drops":        w.Drops,
+		"reason_full":  w.ReasonFull,
+		"dev_full":     w.DevFull,
+		"reason_mode":  skbMode(reasonMode, legacy),
+		"sites":        len(w.SiteCounts),
+		"degraded":     degraded,
 	}); err != nil {
 		return err
 	}
@@ -804,11 +804,11 @@ type siteSym struct {
 type window struct {
 	WindowStart, WindowEnd time.Time
 
-	ReclaimHist  []uint64
-	Begins       uint64
-	Ends         uint64
-	EndsNoBegin  uint64
-	StartFull    uint64
+	ReclaimHist []uint64
+	Begins      uint64
+	Ends        uint64
+	EndsNoBegin uint64
+	StartFull   uint64
 	// MemcgBegins 是 memcg 限额路径的 begin 数（#63）：与 Begins 一起给出
 	// 本窗口的回收路径拆分（direct / memcg / mixed），见 reclaimScopeLabel。
 	MemcgBegins    uint64
@@ -819,18 +819,18 @@ type window struct {
 	ReclaimProcKeys []uint32
 	ReclaimTop      []reclaimTopEntry
 
-	Drops        uint64
-	ReasonFull   uint64
-	DevFull      uint64
-	ReasonCounts map[uint32]uint64
-	ReasonKeys   []uint32
-	DevCounts    map[reasonDev]uint64
-	DevKeys      []reasonDev
+	Drops         uint64
+	ReasonFull    uint64
+	DevFull       uint64
+	ReasonCounts  map[uint32]uint64
+	ReasonKeys    []uint32
+	DevCounts     map[reasonDev]uint64
+	DevKeys       []reasonDev
 	IfindexCounts map[uint32]uint64
-	IfindexKeys  []uint32
-	SiteCounts   map[uint64]uint64
-	SiteKeys     []uint64
-	SiteSyms     map[uint64]siteSym
+	IfindexKeys   []uint32
+	SiteCounts    map[uint64]uint64
+	SiteKeys      []uint64
+	SiteSyms      map[uint64]siteSym
 }
 
 func newWindow() window {

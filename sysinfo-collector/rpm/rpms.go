@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"time"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // getRpmPackages 调用 `rpm -qa` 通过自定义 queryformat 输出 RPM 包列表，

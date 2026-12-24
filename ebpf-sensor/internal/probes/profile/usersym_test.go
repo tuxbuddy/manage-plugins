@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
 )
 
 // ---- /proc/<pid>/maps 解析 ----

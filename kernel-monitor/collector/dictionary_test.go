@@ -9,16 +9,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/io"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/kernel"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/collector/net"
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/io"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/kernel"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/collector/net"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // dictionaryPath 是采集面指标字典（manage-agent#76）在本模块内的相对路径：
-// plugins/kernel-monitor/collector → 仓库根 docs/metrics-help.csv。
-const dictionaryPath = "../../../docs/metrics-help.csv"
+// kernel-monitor/collector → 仓库根 docs/metrics-help.csv。
+const dictionaryPath = "../../docs/metrics-help.csv"
 
 // dictionaryHeader 是字典 CSV 的固定表头（列契约，manage-service metricMeta
 // 按此消费）。改动表头必须同步所有消费方。

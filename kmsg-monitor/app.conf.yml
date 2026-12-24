@@ -34,7 +34,7 @@ kmsg_rules:
   # 规则集 overrides：**非空即整体替换内置默认集**（全集显式开）。每项
   # name/pattern（Go 正则，区分大小写）/severity（warn|critical，空按
   # warn）；坏正则逐条结构化报错不打断其余规则。内置默认集见
-  # plugins/kmsg-monitor/README.md 的规则表。
+  # kmsg-monitor/README.md 的规则表。
   # rules:
   #   - name: kernel_bug
   #     pattern: "kernel BUG"

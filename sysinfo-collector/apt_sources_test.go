@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // debianSources 是 debian:12 容器里 /etc/apt/sources.list.d/debian.sources 的原文。

@@ -1,7 +1,7 @@
 package container
 
 import (
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/containerattr"
+	"github.com/tuxbuddy/manage-plugins/sdk/containerattr"
 )
 
 // 默认上限（配置可覆盖；与 collector/cgroup 节流扫描同口径）。

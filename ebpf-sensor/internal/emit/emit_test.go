@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
 )
 
 // histJSON 构造两桶累计直方图（slot 计数形式，经 histolog 语义）。

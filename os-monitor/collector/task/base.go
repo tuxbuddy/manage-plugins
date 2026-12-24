@@ -1,7 +1,7 @@
 package task
 
 import (
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 	"time"
 )
 

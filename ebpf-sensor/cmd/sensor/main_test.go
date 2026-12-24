@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/internal/policy"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/emit"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/overhead"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/emit"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/overhead"
+	"github.com/tuxbuddy/manage-plugins/policy"
 )
 
 // readRecords 解析发射器写出的 JSON Lines。

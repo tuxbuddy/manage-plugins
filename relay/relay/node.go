@@ -23,7 +23,7 @@ import (
 
 	"github.com/hashicorp/yamux"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
 )
 
 // Version 是节点实现版本（握手携带，便于排障）。

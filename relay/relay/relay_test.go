@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/relay"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/relay"
 )
 
 func testLogger() *slog.Logger {

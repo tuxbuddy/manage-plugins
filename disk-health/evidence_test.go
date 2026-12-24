@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
 )
 
 // mustMarshalEvidence 序列化证据记录（测试用）。

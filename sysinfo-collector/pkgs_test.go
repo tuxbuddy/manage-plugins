@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/osinfo"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/osinfo"
 )
 
 func present(commands ...string) func(string) bool {

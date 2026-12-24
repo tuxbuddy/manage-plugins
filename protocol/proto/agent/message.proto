@@ -1,6 +1,6 @@
 syntax = "proto3";
 package tuxbuddy.agent;
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/agent";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/agent";
 
 import "agent/plugin.proto";
 

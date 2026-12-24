@@ -4,11 +4,11 @@ import (
 	"errors"
 	"os/exec"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/dpkg"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/osinfo"
-	rpmpkg "github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/rpm"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/dpkg"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/osinfo"
+	rpmpkg "github.com/tuxbuddy/manage-plugins/sysinfo-collector/rpm"
 )
 
 // packageQuery 表示可用于列出本机已安装软件包的查询命令。

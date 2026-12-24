@@ -5,12 +5,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/rules"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/kmsg"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/rules"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/sdk/kmsg"
 )
 
 const (

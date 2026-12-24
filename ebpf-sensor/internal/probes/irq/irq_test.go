@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
 )
 
 type fakeEmitter struct {
@@ -280,10 +280,10 @@ func (s *pairSim) exit(id, maxID, tsNS, capUS uint64) {
 func TestPairSimNestedInterleaved(t *testing.T) {
 	s := newPairSim()
 	const capUS = 1_000_000
-	s.entry(24, 256, 1_000_000)           // A 进入
-	s.entry(25, 256, 1_010_000)           // B 打断 A（10µs 后）
-	s.exit(25, 256, 1_110_000, capUS)     // B 先出 → 100µs
-	s.exit(24, 256, 1_500_000, capUS)     // A 后出 → 500µs
+	s.entry(24, 256, 1_000_000)       // A 进入
+	s.entry(25, 256, 1_010_000)       // B 打断 A（10µs 后）
+	s.exit(25, 256, 1_110_000, capUS) // B 先出 → 100µs
+	s.exit(24, 256, 1_500_000, capUS) // A 后出 → 500µs
 	if s.exits != 2 || s.noStart != 0 || s.truncated != 0 {
 		t.Fatalf("嵌套配对计数错误: %+v", s)
 	}

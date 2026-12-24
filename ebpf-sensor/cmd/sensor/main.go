@@ -38,26 +38,25 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/config"
-	"github.com/tuxbuddy/manage-agent/internal/policy"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/budget"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/cri"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/emit"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/lease"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/overhead"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/anomaly"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/blockio"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/fs"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/irq"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/offcpu"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/oom"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/profile"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/reclaim"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/sched"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/tcp"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/vfs"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/budget"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/cri"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/emit"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/lease"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/overhead"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/anomaly"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/blockio"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/fs"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/irq"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/offcpu"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/oom"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/profile"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/reclaim"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/sched"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/tcp"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/vfs"
+	"github.com/tuxbuddy/manage-plugins/policy"
 )
 
 // pluginVersion 是插件版本（与 ebpf_sensor.yml 保持一致）。
@@ -559,7 +558,7 @@ func containsProbe(names []string, want string) bool {
 }
 
 // gateLocalPolicy 执行节点本地策略闸门（#16 验收 4 / #29 引擎）：
-//   - 读取 -policy-file 指定的 YAML（复用 config.Parse，缺失/损坏按
+//   - 读取 -policy-file 指定的 YAML（复用 policy.ParseYAML，缺失/损坏按
 //     fail-closed 语义——策略引擎对非法配置一律拒绝）；
 //   - CheckAction("diagnosis.probe") 裁决；拒绝时发射
 //     probe.status{phase:"denied"} 审计记录（reason 带稳定的
@@ -575,13 +574,13 @@ func gateLocalPolicy(path string, em *emit.Emitter, names []string) error {
 		auditPolicy(em, names, "denied", msg, "")
 		return errors.New(msg)
 	}
-	cfg, err := config.Parse(data)
+	polCfg, err := policy.ParseYAML(data)
 	if err != nil {
 		msg := fmt.Sprintf("%s: parse policy file: %s: %v", policy.RejectionPrefix, path, err)
 		auditPolicy(em, names, "denied", msg, "")
 		return errors.New(msg)
 	}
-	eng := policy.New(cfg.Policy, nil) // log=nil → logx.Nop()，裁决语义不受影响
+	eng := policy.New(polCfg, nil) // log=nil → logx.Nop()，裁决语义不受影响
 	d := eng.CheckAction("diagnosis.probe")
 	if !d.Allowed {
 		msg := d.Message() // "DENIED_BY_LOCAL_POLICY: <reason>: <detail>"

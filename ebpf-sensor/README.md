@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-机器可读进度块（单一真相源 = 探针注册表，`scripts/reconcile-readme.sh` 渲染，CI 对账判漂移）：
+机器可读进度块（单一真相源 = 探针注册表，`ebpf-sensor/scripts/reconcile-readme.sh` 渲染，CI 对账判漂移）：
 
 ```progress-json
 {
@@ -123,43 +123,43 @@
       "issue": 7,
       "title": "常驻 Daemon 插件生命周期",
       "status": "done",
-      "evidence": "internal/plugin/daemon.go"
+      "evidence": "manage-agent:internal/plugin/daemon.go"
     },
     {
       "issue": 8,
       "title": "遥测管道分级与批量上报",
       "status": "done",
-      "evidence": "internal/httpreport/telemetry.go"
+      "evidence": "manage-agent:internal/httpreport/telemetry.go"
     },
     {
       "issue": 9,
       "title": "内核能力探测（Capability Detector）",
       "status": "done",
-      "evidence": "plugins/ebpf-sensor/internal/features/detector.go"
+      "evidence": "ebpf-sensor/internal/features/detector.go"
     },
     {
       "issue": 14,
       "title": "BPF 资源预算 / TTL / 资源隔离",
       "status": "done",
-      "evidence": "plugins/ebpf-sensor/internal/budget/budget.go"
+      "evidence": "ebpf-sensor/internal/budget/budget.go"
     },
     {
       "issue": 15,
       "title": "容器 / CRI / K8s 元数据富化",
       "status": "done",
-      "evidence": "plugins/ebpf-sensor/internal/cri/resolver.go"
+      "evidence": "ebpf-sensor/internal/cri/resolver.go"
     },
     {
       "issue": 16,
       "title": "On-CPU 火焰图 / Off-CPU",
       "status": "done",
-      "evidence": "plugins/ebpf-sensor/internal/probes/profile/profile.go"
+      "evidence": "ebpf-sensor/internal/probes/profile/profile.go"
     },
     {
       "issue": 20,
       "title": "共享特性位对齐与宿主侧探针租约",
       "status": "done",
-      "evidence": "plugins/ebpf-sensor/internal/lease/lease.go"
+      "evidence": "ebpf-sensor/internal/lease/lease.go"
     }
   ]
 }
@@ -208,7 +208,7 @@ sensor 进程**不自动把自己写进 cgroup**（自纳管需要操作 `/sys/f
 本模块仅依赖 `golang.org/x/sys`（纯 Go 系统调用，无 CGO），可直接静态编译：
 
 ```bash
-cd plugins/ebpf-sensor
+cd ebpf-sensor
 go build ./...
 go vet ./...
 go test -race ./... -count=1

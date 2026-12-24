@@ -18,10 +18,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/relay"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/relay"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 const (

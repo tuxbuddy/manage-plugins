@@ -3,8 +3,8 @@ package bridge
 import (
 	"sync"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/logger"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // ItemBuffer 是 Runtime 与推送循环之间的有界缓冲（kernel-monitor 同纪律）：

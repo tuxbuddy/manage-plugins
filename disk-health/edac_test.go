@@ -44,15 +44,15 @@ func TestCollectEDACTestdataFixture(t *testing.T) {
 func TestCollectEDACFixture(t *testing.T) {
 	root := t.TempDir()
 	writeFiles(t, root, map[string]string{
-		"mc0/ce_count":      "12\n",
-		"mc0/ue_count":      "1\n",
-		"mc0/dimm0/label":   "CH0_DIMM0\n",
+		"mc0/ce_count":       "12\n",
+		"mc0/ue_count":       "1\n",
+		"mc0/dimm0/label":    "CH0_DIMM0\n",
 		"mc0/dimm0/ce_count": "7\n",
 		"mc0/dimm0/ue_count": "1\n",
-		"mc0/dimm1/label":   "CH0_DIMM1\n", // 驱动未提供逐条计数
-		"mc1/ce_count":      "0\n",
-		"mc1/ue_count":      "0\n",
-		"uevent":            "DEVNAME=mc0\n", // 非 mc 目录不参与
+		"mc0/dimm1/label":    "CH0_DIMM1\n", // 驱动未提供逐条计数
+		"mc1/ce_count":       "0\n",
+		"mc1/ue_count":       "0\n",
+		"uevent":             "DEVNAME=mc0\n", // 非 mc 目录不参与
 	})
 	res := collectEDAC(root)
 	if !res.Available {

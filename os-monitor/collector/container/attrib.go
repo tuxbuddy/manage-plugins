@@ -5,7 +5,7 @@
 package container
 
 import (
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/containerattr"
+	"github.com/tuxbuddy/manage-plugins/sdk/containerattr"
 )
 
 // Attribution 是容器归属（字段缺席 = 路径中无法诚实得出，绝不猜）。

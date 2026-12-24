@@ -3,8 +3,8 @@ package kernel
 import (
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // memoryEventsFixture 是真实形态的 cgroup v2 memory.events 样本，

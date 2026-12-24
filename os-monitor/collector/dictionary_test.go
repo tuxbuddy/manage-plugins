@@ -7,17 +7,17 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/container"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/cpu"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/disk"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/memory"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/net"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/container"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/cpu"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/disk"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/memory"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/net"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // dictionaryPath 是采集面指标字典（manage-agent#76）在本模块内的相对路径：
-// plugins/os-monitor/collector → 仓库根 docs/metrics-help.csv。
-const dictionaryPath = "../../../docs/metrics-help.csv"
+// os-monitor/collector → 仓库根 docs/metrics-help.csv。
+const dictionaryPath = "../../docs/metrics-help.csv"
 
 // dictionaryHeader 是字典 CSV 的固定表头（列契约，manage-service metricMeta
 // 按此消费：unit → 单位，name_zh → 显示名，description_zh → 描述，
@@ -193,7 +193,7 @@ func emittedNames(t *testing.T) map[string]bool {
 }
 
 // TestDictionaryCoversEmittedMetrics 是指标字典的漂移门
-//（manage-agent#76）：
+// （manage-agent#76）：
 //
 //   - 正向：夹具跑出的每个指标名必须在 docs/metrics-help.csv 有字典行
 //     ——新增指标忘了补字典行即红；

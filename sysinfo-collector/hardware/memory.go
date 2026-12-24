@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/utils"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/utils"
 )
 
 // getMem 从 /proc/meminfo 读取总内存（字节），并通过 dmidecode 统计内存插槽数。

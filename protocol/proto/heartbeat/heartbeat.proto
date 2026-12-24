@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.heartbeat;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/heartbeat";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/heartbeat";
 
 import "common/common.proto";
 

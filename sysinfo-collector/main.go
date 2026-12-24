@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/hardware"
-	"github.com/tuxbuddy/manage-agent/plugins/sysinfo-collector/osinfo"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/hardware"
+	"github.com/tuxbuddy/manage-plugins/sysinfo-collector/osinfo"
 )
 
 // 插件标识与版本号，用于上报数据时填充 PluginData 头部信息。

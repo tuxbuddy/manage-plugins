@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/relay"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/relay"
 )
 
 // ---- 可重启 TCP 代理：模拟主链路路径故障（只断开主链路，不影响备链路/父节点）----

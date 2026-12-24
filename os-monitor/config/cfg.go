@@ -3,7 +3,7 @@ package config
 import (
 	"os"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 	"gopkg.in/yaml.v3"
 )
 
@@ -67,8 +67,8 @@ type AppConfig struct {
 		// 单轮上限 max_mounts）——按节点角色（日志/缓存/容器镜像密集节点）
 		// 由运维显式打开。
 		FsHealth struct {
-			Enabled   bool `yaml:"enabled"`   // 默认 false；显式开启
-			Interval  int  `yaml:"interval"`  // 采集间隔（秒）；开启且缺省 60
+			Enabled   bool `yaml:"enabled"`    // 默认 false；显式开启
+			Interval  int  `yaml:"interval"`   // 采集间隔（秒）；开启且缺省 60
 			MaxMounts int  `yaml:"max_mounts"` // 单轮发射挂载点上限（0 → 包内默认 64）
 		} `yaml:"fs_health"`
 	} `yaml:"disk"`

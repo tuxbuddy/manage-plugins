@@ -10,13 +10,13 @@
 - **#100** ipmi_exporter（BMC 带外）：`conf/ipmi_exporter.yml`
 - **#101** process-exporter（进程组）：`conf/process_exporter.yml`
 
-数据面走 `plugins/sdk` 既有 `PushMetricsDataBatch`（data_type=1 metrics 通道，
+数据面走 `sdk` 既有 `PushMetricsDataBatch`（data_type=1 metrics 通道，
 控制面零改动）；周期汇总推送，每条 MetricsData 的 `TsNs` = 抓取时刻。
 
 ## 模块结构
 
 ```
-plugins/exporter-bridge/
+exporter-bridge/
 ├── main.go               # 插件入口（加载 app.conf.yml + conf/*.yml，信号优雅停机）
 ├── worker.go             # 汇总推送 worker（缓冲 + PushMetricsDataBatch）
 ├── app.conf.yml          # 应用与桥接全局参数（concurrency/timeout/退避/上限）

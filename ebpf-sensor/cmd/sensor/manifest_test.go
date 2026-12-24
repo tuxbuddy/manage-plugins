@@ -8,22 +8,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/internal/plugin"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/budget"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/anomaly"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/blockio"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/fs"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/irq"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/offcpu"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/oom"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/reclaim"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/sched"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/tcp"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes/vfs"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/budget"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/anomaly"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/blockio"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/fs"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/irq"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/offcpu"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/oom"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/reclaim"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/sched"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/tcp"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes/vfs"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 	"gopkg.in/yaml.v3"
 )
 
@@ -72,6 +71,15 @@ func readManifest(t *testing.T) []byte {
 	return raw
 }
 
+// manifestPlugin 是本仓侧对插件清单主块的解码模型（name / sdk_version /
+// capabilities），字段与宿主仓 manage-agent 解析清单的 Plugin 模型逐字
+// 对齐：清单能被宿主插件管理器加载，前提是这两处 YAML 形状一致。
+type manifestPlugin struct {
+	Name         string            `yaml:"name"`
+	SDKVersion   int               `yaml:"sdk_version"`
+	Capabilities *sdk.Capabilities `yaml:"capabilities"`
+}
+
 // nopEmitter 满足 probes.Emitter：探针构造与 SpecForBudget 都不需要真正发射。
 type nopEmitter struct{}
 
@@ -105,7 +113,7 @@ func budgetProviders() map[string]probes.BudgetSpecProvider {
 // yaml 解码）对账 sdk_version 与 capabilities 主块：清单能被插件管理器
 // 加载、risk_level 合法、能力身份齐全，才会进插件清单（inventory）上报。
 func TestManifestRuntimeParse(t *testing.T) {
-	var p plugin.Plugin
+	var p manifestPlugin
 	if err := yaml.Unmarshal(readManifest(t), &p); err != nil {
 		t.Fatalf("清单解码失败（运行时同样会拒绝）: %v", err)
 	}
@@ -255,7 +263,7 @@ func TestManifestProbeFields(t *testing.T) {
 	}
 	// 插件级 risk_level 必须覆盖全部探针风险级（取上界）。
 	order := map[string]int{"low": 1, "medium": 2, "high": 3}
-	var p plugin.Plugin
+	var p manifestPlugin
 	if err := yaml.Unmarshal(readManifest(t), &p); err != nil {
 		t.Fatal(err)
 	}

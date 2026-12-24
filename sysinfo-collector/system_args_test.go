@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // pbMetricAlias 是 pb.Metric 的别名, 仅用于缩短测试代码中的类型签名。

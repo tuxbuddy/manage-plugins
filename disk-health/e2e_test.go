@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -260,10 +260,10 @@ func serveFakeAgent(t *testing.T, sock string, got chan<- []byte) (stop func()) 
 					}
 					if name == sdk.HandshakeMarker {
 						resp, err := json.Marshal(sdk.HandshakeResponse{
-							OK:               true,
+							OK:                true,
 							NegotiatedVersion: sdk.SDKVersion,
-							MinSupported:     sdk.MinSupportedSDKVersion,
-							MaxSupported:     sdk.MaxSupportedSDKVersion,
+							MinSupported:      sdk.MinSupportedSDKVersion,
+							MaxSupported:      sdk.MaxSupportedSDKVersion,
 						})
 						if err != nil {
 							return

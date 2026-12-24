@@ -19,10 +19,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/config"
-	"github.com/tuxbuddy/manage-agent/plugins/relay/relay"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/relay/config"
+	"github.com/tuxbuddy/manage-plugins/relay/relay"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 func testLogger() *slog.Logger {
@@ -300,7 +300,7 @@ func TestRelayMetricsDictionaryAndBoundedLabels(t *testing.T) {
 
 func loadRelayDictionary(t *testing.T) map[string]bool {
 	t.Helper()
-	f, err := os.Open("../../docs/metrics-help.csv")
+	f, err := os.Open("../docs/metrics-help.csv")
 	if err != nil {
 		t.Fatalf("open dictionary: %v", err)
 	}

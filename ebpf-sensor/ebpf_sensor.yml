@@ -22,7 +22,7 @@ run_on_boot: false
 version: v0.2.0
 
 # SDK 协议版本与能力声明（issue #6 / #64）：与运行时 sdk.DeclarePluginCapabilities
-# 同一口径（plugins/sdk.Capabilities），控制面经插件清单（inventory）发现本插件
+# 同一口径（sdk.Capabilities），控制面经插件清单（inventory）发现本插件
 # 「需要什么特权、跑哪些探针、风险多高」并参与权限判定。
 # 本插件不是 datachan 插件（不走 SDK 推送，-probe 输出 JSON Lines 到 stdout），
 # 因此不发握手帧；manifest 声明即节点侧的能力真相源。

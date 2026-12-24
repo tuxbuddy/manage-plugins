@@ -3,8 +3,8 @@ package main
 import (
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/rules"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/rules"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // kmsg-monitor 指标名（集中定义：字典对账 dictionary_test.go 与 worker 引

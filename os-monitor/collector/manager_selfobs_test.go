@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // selfObsByName 把一轮 Collect 产出的自观测样本按指标名归拢（collector 标签

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.file;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/file";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/file";
 
 // FileSvc handles file upload, chunk serving, and metadata queries.
 service FileSvc {

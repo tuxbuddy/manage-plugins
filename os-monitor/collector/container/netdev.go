@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/containerattr"
+	"github.com/tuxbuddy/manage-plugins/sdk/containerattr"
 )
 
 // netCounters 是 /proc/<pid>/net/dev 单接口的四个观测列（rx/tx 的

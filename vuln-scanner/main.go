@@ -24,8 +24,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/vuln-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/vuln-scanner/config"
 )
 
 // PluginVersion 与清单 version 保持同步。

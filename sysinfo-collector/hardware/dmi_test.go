@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	pb "github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	pb "github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // writeDMI 把给定的 DMI 字段写入临时目录并把它作为 dmiIDPath，测试结束后恢复。

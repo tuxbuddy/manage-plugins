@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
 )
 
 // hwFixtureDevice 建一个带 device/driver symlink 的网卡夹具。

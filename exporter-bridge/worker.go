@@ -4,9 +4,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/bridge"
-	"github.com/tuxbuddy/manage-agent/plugins/exporter-bridge/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/bridge"
+	"github.com/tuxbuddy/manage-plugins/exporter-bridge/logger"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 const (

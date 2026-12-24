@@ -26,7 +26,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
 )
 
 // counter 为 artifact_ref 提供进程内单调后缀。

@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // fakeTask 是可注入 Manager 的假采集任务：产出固定指标 / 错误。

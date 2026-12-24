@@ -3,7 +3,7 @@ package task
 import (
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // ITask 采集任务接口（与 os-monitor 同构：插件独立进程，各自携带调度语义）。

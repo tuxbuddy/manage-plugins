@@ -26,9 +26,9 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 // setWorkingDir 将当前进程工作目录切换为可执行文件所在目录，

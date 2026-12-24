@@ -29,10 +29,10 @@ import (
 	"github.com/cilium/ebpf"
 	"github.com/cilium/ebpf/link"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/probes"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/probes"
 )
 
 //go:generate bash ../../../bpf-generate.sh tcp bpf/tcp_kern.c
@@ -423,8 +423,8 @@ type windowStats struct {
 	// #61：可归属重传的按 tgid Top-K（连接发起者归属，见 tcp_kern.c
 	// sock_owner）与归属/未归属计数——未归属（被动 accept 的服务端连接、
 	// 探针挂载前已建立的连接、LRU 淘汰）如实计数，绝不猜归属。
-	RetransTop         []tgidCount
-	RetransAttributed  uint64
+	RetransTop          []tgidCount
+	RetransAttributed   uint64
 	RetransUnattributed uint64
 }
 

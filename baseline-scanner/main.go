@@ -26,8 +26,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
-	"github.com/tuxbuddy/manage-agent/plugins/baseline-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/baseline-scanner/config"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 // PluginVersion 与清单 version 保持同步。

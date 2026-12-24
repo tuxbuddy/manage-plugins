@@ -11,10 +11,10 @@ import (
 
 	"github.com/cilium/ebpf"
 
-	"github.com/tuxbuddy/manage-agent/internal/bpfevent"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/features"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/histolog"
-	"github.com/tuxbuddy/manage-agent/plugins/ebpf-sensor/internal/ksym"
+	"github.com/tuxbuddy/manage-plugins/bpfevent"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/features"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/histolog"
+	"github.com/tuxbuddy/manage-plugins/ebpf-sensor/internal/ksym"
 )
 
 // fakeEmitter 捕获探针发射的全部记录（纯内存，无内核依赖），并让全部
@@ -83,9 +83,9 @@ func (f *fakeEmitter) EmitSensorRecord(name string, fields map[string]any) error
 
 func TestParseKernelVersion(t *testing.T) {
 	cases := []struct {
-		release   string
-		maj, min  int
-		ok        bool
+		release  string
+		maj, min int
+		ok       bool
 	}{
 		{"5.15.0-91-generic", 5, 15, true},
 		{"6.1.5", 6, 1, true},
@@ -599,7 +599,7 @@ func mustTime(t *testing.T, s string) time.Time {
 }
 
 // histSummaryFromJSON 经 json.Number 往返后在内存直方图对象上计算摘要
-//（与发射路径 bpfevent 校验同源）。
+// （与发射路径 bpfevent 校验同源）。
 func histSummaryFromJSON(raw []byte) (bpfevent.HistogramSummary, error) {
 	dec := json.NewDecoder(strings.NewReader(string(raw)))
 	dec.UseNumber()

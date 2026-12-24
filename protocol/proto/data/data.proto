@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tuxbuddy.data;
 
-option go_package = "github.com/tuxbuddy/manage-agent/plugins/protocol/data";
+option go_package = "github.com/tuxbuddy/manage-plugins/protocol/data";
 
 import "common/common.proto";
 

@@ -7,12 +7,12 @@ import (
 
 	"github.com/robfig/cron/v3"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/cgroup"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/logger"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/cgroup"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/logger"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk"
 )
 
 const (

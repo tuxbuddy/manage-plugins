@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 func TestLatestMetricsBySeriesKeepsNewestPerSeries(t *testing.T) {

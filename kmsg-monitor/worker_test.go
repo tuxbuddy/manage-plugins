@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kmsg-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/kmsg"
+	"github.com/tuxbuddy/manage-plugins/kmsg-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/sdk/kmsg"
 )
 
 // kmsgLine 构造一条 kmsg 记录（"prio,seq,ts,flags;text"）；ts 单位为秒

@@ -6,10 +6,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/collector/task"
-	"github.com/tuxbuddy/manage-agent/plugins/os-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/containerattr"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/collector/task"
+	"github.com/tuxbuddy/manage-plugins/os-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/sdk/containerattr"
 )
 
 // 容器指标名字典（manage-agent#69：命名对齐华佗「容器指标插 container_

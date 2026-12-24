@@ -14,7 +14,7 @@ enable: false
 run_on_boot: true
 shutdown_grace_sec: 10
 
-# 节点配置（配置契约见 plugins/relay/README.md）。
+# 节点配置（配置契约见 relay/README.md）。
 relay:
   enabled: false
   node_id: ""

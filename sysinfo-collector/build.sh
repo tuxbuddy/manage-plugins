@@ -1,7 +1,8 @@
 #! /bin/bash
 
-BASE_DIR=$(dirname $(dirname $(dirname $(dirname $(readlink -f "$0")))))
 SCRIPT_DIR=$(dirname $(readlink -f "$0"))
+BASE_DIR=$(dirname $(dirname $(readlink -f "$0")))
+BIN_ROOT="${BIN_ROOT:-${BASE_DIR}/bin}"
 
 
 function doLog() {
@@ -13,22 +14,22 @@ BIN_NAME="sysinfo_collector"
 doLog "start build ${BIN_NAME}"
 cd ${SCRIPT_DIR}
 
-if [ ! -d ${BASE_DIR}/bin/plugin-conf/ ]; then
-    mkdir -p ${BASE_DIR}/bin/plugin-conf/
+if [ ! -d ${BIN_ROOT}/plugin-conf/ ]; then
+    mkdir -p ${BIN_ROOT}/plugin-conf/
 fi
 
-if [ -d ${BASE_DIR}/bin/plugins/${BIN_NAME} ]; then
-    rm -rf ${BASE_DIR}/bin/plugins/${BIN_NAME}
+if [ -d ${BIN_ROOT}/plugins/${BIN_NAME} ]; then
+    rm -rf ${BIN_ROOT}/plugins/${BIN_NAME}
 fi
-mkdir -p ${BASE_DIR}/bin/plugins/${BIN_NAME}
+mkdir -p ${BIN_ROOT}/plugins/${BIN_NAME}
 
 go mod tidy
-go build -ldflags="-s -w" -o ${BASE_DIR}/bin/plugins/${BIN_NAME}/${BIN_NAME} .
+go build -ldflags="-s -w" -o ${BIN_ROOT}/plugins/${BIN_NAME}/${BIN_NAME} .
 if [ $? != 0 ]; then
     doLog "build failed"
     exit 1
 fi
 
-cp sysinfo_collector.yml ${BASE_DIR}/bin/plugin-conf/
+cp sysinfo_collector.yml ${BIN_ROOT}/plugin-conf/
 
 doLog "build success"

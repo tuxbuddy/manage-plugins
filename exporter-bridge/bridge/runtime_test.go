@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tuxbuddy/manage-agent/plugins/protocol/agent"
+	"github.com/tuxbuddy/manage-plugins/protocol/agent"
 )
 
 // testCfg 用代码构造 AppConfig（FillDefaults 补缺省），与 yml 形态同构。

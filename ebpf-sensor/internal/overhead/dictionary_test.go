@@ -8,8 +8,8 @@ import (
 	"time"
 )
 
-// dictionaryPath：plugins/ebpf-sensor/internal/overhead → 仓根 docs/metrics-help.csv。
-const dictionaryPath = "../../../../docs/metrics-help.csv"
+// dictionaryPath：ebpf-sensor/internal/overhead → 仓根 docs/metrics-help.csv。
+const dictionaryPath = "../../../docs/metrics-help.csv"
 
 // dictionaryHeader 与 os-monitor/kernel-monitor 的字典漂移门同表头。
 var dictionaryHeader = []string{

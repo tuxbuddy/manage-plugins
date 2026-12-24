@@ -3,8 +3,8 @@ package net
 import (
 	"testing"
 
-	"github.com/tuxbuddy/manage-agent/plugins/kernel-monitor/config"
-	"github.com/tuxbuddy/manage-agent/plugins/sdk/matcher"
+	"github.com/tuxbuddy/manage-plugins/kernel-monitor/config"
+	"github.com/tuxbuddy/manage-plugins/sdk/matcher"
 )
 
 // netstatFixture 是真实形态的 /proc/net/netstat 样本：
