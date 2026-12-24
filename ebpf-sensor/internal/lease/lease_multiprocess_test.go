@@ -64,9 +64,7 @@ func runLeaseHelper() int {
 		} else {
 			res = "error: " + err.Error()
 		}
-		if err := os.WriteFile(os.Getenv("LEASE_TEST_RESULT"), []byte(fmt.Sprintf("%s %d %s", res, os.Getpid(), owner)), 0o644); err != nil {
-			return 1
-		}
+		publishResult(os.Getenv("LEASE_TEST_RESULT"), fmt.Sprintf("%s %d %s", res, os.Getpid(), owner))
 		if res == "win" {
 			// 赢家保持存活直到父进程校验完租约文件（否则其 pid 死亡会让
 			// 后续兄弟进程走「死持有者回收」路径，破坏单赢家语义）。
@@ -125,6 +123,22 @@ func isHeld(err error) bool {
 	return ok
 }
 
+// publishResult 原子发布结果文件（tmp+rename，与租约写入同款）：
+// 父进程轮询读取时要么看不到文件、要么看到完整内容——绝不读到空文件。
+// （manage-plugins#7 flake 根因：os.WriteFile 的 open(O_TRUNC) 与 write
+// 之间存在被读窗口，高负载下父进程恰好命中 → 空结果被当完整内容解析。）
+func publishResult(path, content string) {
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, []byte(content), 0o644); err != nil {
+		fmt.Fprintln(os.Stderr, "publishResult write:", err)
+		os.Exit(1)
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		fmt.Fprintln(os.Stderr, "publishResult rename:", err)
+		os.Exit(1)
+	}
+}
+
 // waitFile 轮询等待文件出现，超时 panic（helper 进程内直接退出非零码）。
 func waitFile(p string, timeout time.Duration) {
 	deadline := time.Now().Add(timeout)
@@ -168,7 +182,9 @@ func waitResults(t *testing.T, files []string, timeout time.Duration) []string {
 	}
 	for len(pending) > 0 {
 		for i, f := range pending {
-			if b, err := os.ReadFile(f); err == nil {
+			// 空内容视为「尚未写完」继续轮询（write 侧已改 tmp+rename 原子
+			// 发布，这里兜底防未来引入非原子写者——manage-plugins#7）。
+			if b, err := os.ReadFile(f); err == nil && strings.TrimSpace(string(b)) != "" {
 				out[i] = strings.TrimSpace(string(b))
 				delete(pending, i)
 			}
