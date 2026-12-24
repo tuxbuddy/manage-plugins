@@ -1295,7 +1295,7 @@ const file_agent_message_proto_rawDesc = "" +
 	"\x15UnspecifiedTaskStatus\x10\x00\x12\v\n" +
 	"\aPending\x10\x01\x12\v\n" +
 	"\aRunning\x10\x02\x12\f\n" +
-	"\bFinished\x10\x03B9Z7github.com/tuxbuddy/manage-agent/plugins/protocol/agentb\x06proto3"
+	"\bFinished\x10\x03B3Z1github.com/tuxbuddy/manage-plugins/protocol/agentb\x06proto3"
 
 var (
 	file_agent_message_proto_rawDescOnce sync.Once
