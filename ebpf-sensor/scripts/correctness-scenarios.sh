@@ -195,7 +195,7 @@ start_sensor() { # $1 = -probe 短名；$2 = started 事件用的全名；$3... 
 				# 内核结构性不支持（4.19：无 BTF<5.2 / 无 ringbuf<5.8 / 旧 verifier
 				# 拒载）——old419 degrade 语义：转 SKIP 留证据不判红（old419 实测
 				# attach=2/degraded=6，5 个场景探针全部此类原因；与 fio 缺失降级同构）。
-				skipped "探针 $full 内核结构性不支持（$_reason）——本档 degrade：SKIP 留证不判红"
+				skipped "探针 $full 内核结构性不支持（${_reason}）——本档 degrade：SKIP 留证不判红"
 				stop_sensor
 				return 1
 			fi
@@ -405,7 +405,7 @@ print("RESULT=" + ("PASS" if ok else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "blockio：对账解析错误（rc=$rc），见 $OUT_DIR/blockio-reconcile.txt"
+		bad "blockio：对账解析错误（rc=${rc}），见 $OUT_DIR/blockio-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/blockio-reconcile.txt"; then
@@ -676,7 +676,7 @@ PY
 		skipped "offcpu：sleeper 负载进程未能启动（python3 运行失败？）"
 		return
 	fi
-	say "  sleeper pid=$pid（0.2s sleep 循环，阈值以上切出按 wait_class 聚合）"
+	say "  sleeper pid=${pid}（0.2s sleep 循环，阈值以上切出按 wait_class 聚合）"
 	local sch0 csw0 ctxt0
 	sch0="$(schedstat_delay "$pid")"
 	csw0="$(ctxt_sw "$pid")"
@@ -774,7 +774,7 @@ print("RESULT=" + ("PASS" if not fails else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "offcpu：对账解析错误（rc=$rc），见 $OUT_DIR/offcpu-reconcile.txt"
+		bad "offcpu：对账解析错误（rc=${rc}），见 $OUT_DIR/offcpu-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/offcpu-reconcile.txt"; then
@@ -976,7 +976,7 @@ print("RESULT=" + ("PASS" if not fails else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "tcp：对账解析错误（rc=$rc），见 $OUT_DIR/tcp-reconcile.txt"
+		bad "tcp：对账解析错误（rc=${rc}），见 $OUT_DIR/tcp-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/tcp-reconcile.txt"; then
@@ -1109,7 +1109,7 @@ print("RESULT=" + ("PASS" if not fails else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "reclaim：对账解析错误（rc=$rc），见 $OUT_DIR/reclaim-reconcile.txt"
+		bad "reclaim：对账解析错误（rc=${rc}），见 $OUT_DIR/reclaim-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/reclaim-reconcile.txt"; then
@@ -1225,7 +1225,7 @@ print("RESULT=" + ("PASS" if not fails else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "profile：对账解析错误（rc=$rc），见 $OUT_DIR/profile-reconcile.txt"
+		bad "profile：对账解析错误（rc=${rc}），见 $OUT_DIR/profile-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/profile-reconcile.txt"; then
@@ -1292,7 +1292,7 @@ PY
 		kill -9 "$VP" 2>/dev/null || true
 	fi
 	wait "$VP" 2>/dev/null
-	say "  victim exit rc=$?（137=SIGKILL 即 OOM kill 预期；log=$vlog）"
+	say "  victim exit rc=$?（137=SIGKILL 即 OOM kill 预期；log=${vlog}）"
 	flush_windows
 	stop_sensor
 	if [ -f "$cgdir/memory.events" ]; then
@@ -1384,7 +1384,7 @@ print("RESULT=" + ("PASS" if not fails else "FAIL"))
 PY
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		bad "oom：对账解析错误（rc=$rc），见 $OUT_DIR/oom-reconcile.txt"
+		bad "oom：对账解析错误（rc=${rc}），见 $OUT_DIR/oom-reconcile.txt"
 		return
 	fi
 	if grep -q '^RESULT=PASS$' "$OUT_DIR/oom-reconcile.txt"; then
@@ -1416,7 +1416,7 @@ case "$PROBE" in
 		;;
 esac
 
-say "== 结果: PASS=$PASS_N FAIL=$FAIL_N WARN=$WARN_N SKIP=$SKIP_N （证据: $OUT_DIR）"
+say "== 结果: PASS=$PASS_N FAIL=$FAIL_N WARN=$WARN_N SKIP=$SKIP_N （证据: ${OUT_DIR}）"
 [ -s "$ASSERT" ] && cat "$ASSERT"
 
 # ---- 报告 sha256 对账清单（manage#17 验收：判据红绿可判并留报告 sha256 对账）----
@@ -1444,7 +1444,7 @@ write_report_manifest() {
 		self="$(awk '{print $1}' "$manifest" 2>/dev/null | shasum -a 256 2>/dev/null | awk '{print $1}')"
 	fi
 	if [ -n "$self" ]; then
-		say "== report.sha256 self-hash: $self（清单: $manifest）"
+		say "== report.sha256 self-hash: ${self}（清单: ${manifest}）"
 	fi
 }
 write_report_manifest
