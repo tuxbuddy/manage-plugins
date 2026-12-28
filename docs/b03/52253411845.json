@@ -1,0 +1,179 @@
+{
+  "workflow": 52253411845,
+  "job": 161589777477,
+  "utc": "2026-12-28T08:10:59Z",
+  "status": "success",
+  "deploy": "804279f25a6c5bf6cfcf612b24f5bb72c2ac69f4",
+  "plugins": "f4f5bb3f46bee6a3d950fdfa3d1f3497836746e1",
+  "tiers_sha256": "59b431151009164a86c8b18837958c6c38c0aa03c98403c656bb4f13c3982275",
+  "artifact_id": 18032333399,
+  "archive_digest": "sha256:4580e24478de7208aeec3ddb026723762f0b5d504d49d8d44571c88fa4d76829",
+  "tiers": [
+    {
+      "tier": "old419",
+      "label": "debian-10 (kernel 4.19) 降级档",
+      "kernel": "4.19.0-27-amd64",
+      "arch": "x86_64",
+      "supported": true,
+      "attached": 2,
+      "degraded": 9,
+      "failed": 0,
+      "noted": 0,
+      "correctness_ok": 8,
+      "correctness_fail": 0,
+      "verdict": "pass",
+      "probes": [
+        {
+          "probe": "sched_runqlat",
+          "doctor_enabled": true,
+          "event": "failed",
+          "verdict": "PASS-DEGRADED",
+          "reason": "load_fail（档位源 expect.load_fail 声明的内核结构性不可载）：load BPF objects: assign values: field TpWakeup: program tp_wakeup: load program: permission denied: invalid indirect read from stack off -24+12 size 16 (39 line(s) omitted)",
+          "quality": "valid"
+        },
+        {
+          "probe": "blockio_latency",
+          "doctor_enabled": false,
+          "event": "skipped",
+          "verdict": "PASS-DEGRADED",
+          "reason": "no usable event transport (map_ringbuf: unsupported by this kernel (invalid argument))",
+          "quality": "unsupported"
+        },
+        {
+          "probe": "tcp_retrans",
+          "doctor_enabled": false,
+          "event": "skipped",
+          "verdict": "PASS-DEGRADED",
+          "reason": "btf: /sys/kernel/btf/vmlinux not found; CO-RE relocation unavailable",
+          "quality": "unsupported"
+        },
+        {
+          "probe": "oom_events",
+          "doctor_enabled": false,
+          "event": "skipped",
+          "verdict": "PASS-DEGRADED",
+          "reason": "no usable event transport (map_ringbuf: unsupported by this kernel (invalid argument))",
+          "quality": "unsupported"
+        },
+        {
+          "probe": "reclaim_skbdrop",
+          "doctor_enabled": true,
+          "event": "failed",
+          "verdict": "PASS-DEGRADED",
+          "reason": "load_fail（档位源 expect.load_fail 声明的内核结构性不可载）：load BPF objects: assign values: field TpKfreeSkbDev: program tp_kfree_skb_dev: apply CO-RE relocations: load kernel spec: no BTF found for kernel version 4.19.0-27-amd64: not supported",
+          "quality": "valid"
+        },
+        {
+          "probe": "vfs_pagefault",
+          "doctor_enabled": true,
+          "event": "degraded",
+          "verdict": "PASS-DEGRADED",
+          "reason": "attach syscalls:sys_enter_openat2 unavailable (reading file /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat2/id: open /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat2/id: no such file or directory)",
+          "quality": "valid"
+        },
+        {
+          "probe": "irq_wakeup",
+          "doctor_enabled": true,
+          "event": "failed",
+          "verdict": "PASS-DEGRADED",
+          "reason": "load_fail（档位源 expect.load_fail 声明的内核结构性不可载）：load BPF objects: assign values: field TpMigrate: program tp_migrate: load program: permission denied: variable stack access var_off=(0x0; 0x3f) off=-71 size=1 (68 line(s) omitted)",
+          "quality": "valid"
+        },
+        {
+          "probe": "offcpu",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "profile_oncpu",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "perf_event(bpf-gate-exempt)",
+          "quality": "valid"
+        },
+        {
+          "probe": "fs_ext4",
+          "doctor_enabled": false,
+          "event": "skipped",
+          "verdict": "PASS-DEGRADED",
+          "reason": "no usable event transport (map_ringbuf: unsupported by this kernel (invalid argument))",
+          "quality": "unsupported"
+        },
+        {
+          "probe": "kernel_anomaly",
+          "doctor_enabled": false,
+          "event": "skipped",
+          "verdict": "PASS-DEGRADED",
+          "reason": "no usable event transport (map_ringbuf: unsupported by this kernel (invalid argument))",
+          "quality": "unsupported"
+        }
+      ],
+      "sensor_version": "v0.2.0",
+      "scenarios": {
+        "blockio": {
+          "result": "SKIP",
+          "checksummed_files": 5,
+          "manifest_sha256": "8c03ad9204345844c2b122c00ae3e1aba28dca043756416b276308f14b30093b"
+        },
+        "vfs": {
+          "result": "PASS",
+          "checksummed_files": 6,
+          "manifest_sha256": "9e7577d1cdf52954260a2e18e4f72a065ac071be50fbfae2fa3bf23007af5118",
+          "windows": 3,
+          "sums": {
+            "major_faults": 51,
+            "user_faults": 5617,
+            "start_full": 0,
+            "exits_no_begin": 1,
+            "kind_mismatch": 0,
+            "orphans_cleaned": 1
+          },
+          "reconcile": [
+            "drop_caches=1 events=3 emitted=51 vmstat_delta=59 probe_base=653(probe) [511->712] stats_major_sum=51 user_faults(tracepoint)=5617 page_faults_records=3 pf_mode=tracepoint+vmstat vmstat_ok=True bad_labels=0",
+            "RESULT=PASS"
+          ]
+        },
+        "irq": {
+          "result": "SKIP",
+          "checksummed_files": 6,
+          "manifest_sha256": "5c32bf2068786c50476acb6b1b334908a4a2f8b2cd39c4ca091b6bb6a1b18be0"
+        },
+        "offcpu": {
+          "result": "PASS",
+          "checksummed_files": 7,
+          "manifest_sha256": "3a496b107c2ae58610a31629c6d9969a10a139731b56c7aea25832793260fc42"
+        },
+        "profile": {
+          "result": "PASS",
+          "checksummed_files": 5,
+          "manifest_sha256": "766a977ede811d289b6d81996e23cb4d53e47bdf7da1859b080f3a9782121d41"
+        },
+        "reclaim": {
+          "result": "SKIP",
+          "checksummed_files": 5,
+          "manifest_sha256": "fd09dd3d82ae12c88b4c6e75428d7b3b2895ac77b1692c1244448a30344e805a"
+        },
+        "tcp": {
+          "result": "SKIP",
+          "checksummed_files": 6,
+          "manifest_sha256": "c86f095c4e7204d82c511567138bdfd3b12dcd320bd1f9247bec4b5eee4e3110"
+        },
+        "oom": {
+          "result": "SKIP",
+          "checksummed_files": 5,
+          "manifest_sha256": "bbe33c989b73dd384fc883a33c8870c06f06d5def376e79748588bd2b30af9cf"
+        }
+      },
+      "vm": "QEMU TCG",
+      "objects": null,
+      "unload_checked": false,
+      "lease_acquired": true,
+      "map_reserved_peak_estimate_bytes": 12500896,
+      "map_budget_bytes": 33554432
+    }
+  ]
+}
