@@ -1,0 +1,25 @@
+# security-sensor 独立/本地调试配置（agent 插件形态配置在清单 security_sensor:
+# 段，本文件与清单同构；MANAGE_PLUGIN_CONFIG 优先于本文件）。
+#
+# **双层默认关**：外层清单 enable:false（agent 不拉起）× 本段 enabled:false
+# （拉起后不执行检测、不上报）——未开启零进程零外呼零事件。
+
+# 推送通道插件名：与控制面 data_type=46 台账对拍口径逐字一致。
+name: security-sensor
+# 内层功能开关（**默认 false**）：开启后按 doctor 档位执行运行时检测。
+enabled: false
+# 引擎选择：auto（按 doctor 档位取最高可用）| falco | auditd。
+# 指定引擎但 doctor 判不可用 → 结构化降级 + reason，不静默。
+engine: auto
+# falco 二进制显式路径（空 = 按 doctor：捆绑目录 /opt/manage-agent/plugins/
+# security_sensor/falco → PATH）。
+falco_path: ""
+# falco 规则集文件（空 = falco 默认规则集）。
+falco_rules: ""
+# auditd 规则关键字（节点 auditctl 规则面用 -k 打标；audit ≥3.0 需
+# ausearch 支持 --format json）。
+auditd_key: MANAGE_SENSOR
+# auditd 轮询间隔（秒；下限 5）。
+poll_interval_sec: 15
+# 输出事件 severity 下限（低于该级不落线；info=全量）。
+severity_floor: info

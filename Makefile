@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-PLUGINS := os-monitor sysinfo-collector kernel-monitor kmsg-monitor exporter-bridge relay vuln-scanner baseline-scanner disk-health ebpf-sensor
+PLUGINS := os-monitor sysinfo-collector kernel-monitor kmsg-monitor exporter-bridge relay vuln-scanner baseline-scanner disk-health ebpf-sensor security-sensor
 SHARED  := protocol sdk bpfevent policy
 MODULES := $(SHARED) sample $(PLUGINS)
 

@@ -32,6 +32,7 @@ TuxBuddy Manage 套件的**插件侧独立仓库**：插件 SDK、协议契约�
 | `baseline-scanner/` | `baseline-scanner` | `baseline_scanner/baseline_scanner` | false | 安全基线扫描：oscap+SSG 优先 / Lynis 兜底（`scripts/fetch-lynis.sh`） |
 | `disk-health/` | `disk_health` | `disk_health/disk_health` | true | 磁盘健康：SMART / EDAC / hwmon / 内核日志证据 |
 | `ebpf-sensor/` | `ebpf_sensor` | `ebpf_sensor/ebpf_sensor` | false | eBPF 内核级观测与诊断探针（`-doctor` 能力探测 / `-probe` 常驻探针） |
+| `security-sensor/` | `security_sensor` | `security_sensor/security_sensor` | true | 运行时入侵检测 daemon：Falco tier A / auditd tier B / 显式降级 tier C（TuxBuddy#35 二期，`-doctor` 三档实测决策） |
 | `sample/` | `sample` | — | — | 最小插件示例（模板，不参与打包） |
 
 插件清单文件（`*_monitor.yml` / `disk_health.yml` / `ebpf_sensor.yml` / `relay.yaml` 等）随构建复制到产物根 `bin/plugin-conf/`，即宿主 `plugins_conf_dir` 扫描的配置目录。
@@ -84,7 +85,7 @@ cd os-monitor && go test ./... -count=1
 
 欢迎以 Issue / PR 形式一起迭代（缺陷、新插件、新采集面、文档修正均可）。PR 到 `main`；CI 门禁：
 
-- **模块矩阵**：15 个 module 逐个 `go build` / `go vet` / `go test -race` 与 `GOOS=linux GOARCH=arm64 CGO_ENABLED=0` 交叉编译；
+- **模块矩阵**：16 个 module 逐个 `go build` / `go vet` / `go test -race` 与 `GOOS=linux GOARCH=arm64 CGO_ENABLED=0` 交叉编译；
 - **bundle 布局**：`make build` 后断言 `bin/plugins/<bin>/<bin>` 与 `bin/plugin-conf/<清单>` 齐全；
 - **契约向量**：`bpfevent` 黄金向量与 `tuxbuddy/system-monitor` main 对账；
 - **bpf2go 绑定**：`ebpf-sensor` 下 `go generate ./...` 后无 diff / 无未跟踪产物。
