@@ -3,14 +3,18 @@
 // 依赖：audit ≥3.0（ausearch 支持 --format json）；doctor tier B 已保证
 // auditctl/ausearch 在位且 auditd 运行。规则面：节点内置规则以 auditctl
 // 关键字段（-k MANAGE_SENSOR）打标；本采集器只按 key 过滤拉取。
-// 轮询窗口：-ts <上次游标>（RFC3339）；首次全量后游标推进到末事件时间。
+// 轮询窗口：-ts <游标回看 1 秒>，并用事件指纹过滤重叠窗口中的重复项。
 package engine
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os/exec"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -36,8 +40,16 @@ type AuditdCollector struct {
 	errs     chan error
 	wg       sync.WaitGroup
 	stopOnce sync.Once
-	cursor   time.Time // 游标：上次拉取的末事件时间（UTC）
+	cursor   time.Time            // 游标：上次拉取的末事件时间（UTC）
+	seen     map[string]time.Time // 已上报事件指纹 → 事件时间，用于重叠窗口去重
 }
+
+const (
+	// ausearch -ts 只精确到秒，回看一秒可避免跨秒边界或延迟到达的同秒事件丢失。
+	auditPollOverlap = time.Second
+	// 只保留游标附近足够覆盖重叠窗口的指纹，避免长稳运行内存增长。
+	auditFingerprintRetention = 10 * time.Second
+)
 
 func NewAuditd(cfg AuditdConfig) *AuditdCollector {
 	if cfg.Key == "" {
@@ -50,7 +62,8 @@ func NewAuditd(cfg AuditdConfig) *AuditdCollector {
 		cfg.DefaultSeverity = "medium"
 	}
 	return &AuditdCollector{cfg: cfg, ctx: context.Background(),
-		events: make(chan event.Event, 64), errs: make(chan error, 16)}
+		events: make(chan event.Event, 64), errs: make(chan error, 16),
+		seen: make(map[string]time.Time)}
 }
 
 func (a *AuditdCollector) Events() <-chan event.Event { return a.events }
@@ -92,28 +105,23 @@ func (a *AuditdCollector) loop() {
 	}
 }
 
-// auditRecord ausearch --format json 的宽容解码：
-// 顶层 {"events":[{"timestamp":"...","node":..., "event":[{"type":"...","key":...}]}]}
-// 字段形态随 audit 版本浮动，这里只提取契约需要的部分。
-type auditRecord struct {
-	Timestamp string `json:"timestamp"`
-	Node      string `json:"node"`
-	// 事件体在部分版本是数组（syscall/... 条目），部分是对象——按需宽松解析。
-	Raw json.RawMessage `json:"-"`
-}
-
 func (a *AuditdCollector) poll() {
-	args := []string{"-k", a.cfg.Key, "--format", "json"}
-	if !a.cursor.IsZero() {
-		args = append(args, "-ts", a.cursor.Format("01/02/2006 15:04:05"))
-	}
-	cmd := exec.CommandContext(a.ctx, a.cfg.AusearchPath, args...)
+	cmd := exec.CommandContext(a.ctx, a.cfg.AusearchPath, a.pollArgs()...)
 	out, err := cmd.Output()
 	if err != nil && !isEmptyResult(out) {
 		a.emitErr(fmt.Errorf("ausearch: %w", err))
 		return
 	}
 	a.parse(out)
+}
+
+func (a *AuditdCollector) pollArgs() []string {
+	args := []string{"-k", a.cfg.Key, "--format", "json"}
+	if !a.cursor.IsZero() {
+		since := a.cursor.Add(-auditPollOverlap)
+		args = append(args, "-ts", since.Format("01/02/2006 15:04:05"))
+	}
+	return args
 }
 
 // isEmptyResult 区分「无新事件」（ausearch 正常退出但无匹配输出）与真失败。
@@ -127,12 +135,7 @@ func isEmptyResult(out []byte) bool {
 // 字段随版本浮动，解析宽容：任何一条解析失败记 error 继续。
 func (a *AuditdCollector) parse(out []byte) {
 	var doc struct {
-		Events []struct {
-			Timestamp string `json:"timestamp"`
-			Node      string `json:"node"`
-			// audit 3.x 的事件体：混合数组/对象，宽松二次解码。
-			Event json.RawMessage `json:"event"`
-		} `json:"events"`
+		Events []json.RawMessage `json:"events"`
 	}
 	if err := json.Unmarshal(out, &doc); err != nil {
 		// 非 JSON 输出：可能是 <no matches> 或旧版 ausearch 不支持 --format json。
@@ -143,7 +146,22 @@ func (a *AuditdCollector) parse(out []byte) {
 		a.emitErr(fmt.Errorf("parse ausearch output: %w（audit <3.0 不支持 --format json，属 tier B 前提缺失）", err))
 		return
 	}
-	for _, ev := range doc.Events {
+	type parsedAuditEvent struct {
+		event       event.Event
+		at          time.Time
+		fingerprint string
+	}
+	events := make([]parsedAuditEvent, 0, len(doc.Events))
+	for _, raw := range doc.Events {
+		var ev struct {
+			Timestamp string          `json:"timestamp"`
+			Node      string          `json:"node"`
+			Event     json.RawMessage `json:"event"`
+		}
+		if err := json.Unmarshal(raw, &ev); err != nil {
+			a.emitErr(fmt.Errorf("parse auditd event: %w", err))
+			continue
+		}
 		at := ev.Timestamp
 		if at == "" {
 			at = time.Now().UTC().Format(time.RFC3339)
@@ -164,6 +182,8 @@ func (a *AuditdCollector) parse(out []byte) {
 				}
 			}
 		}
+		fingerprint := auditEventFingerprint(raw)
+		fields["audit_fingerprint"] = fingerprint
 		e := event.Event{
 			Schema: event.SchemaID, Kind: kind,
 			Severity: a.cfg.DefaultSeverity, Engine: "auditd",
@@ -173,16 +193,64 @@ func (a *AuditdCollector) parse(out []byte) {
 			a.emitErr(fmt.Errorf("validate auditd event: %w", err))
 			continue
 		}
-		// 游标推进：取末事件时间。
-		if tt, err := time.Parse(time.RFC3339, e.ObservedAt); err == nil && tt.After(a.cursor) {
-			a.cursor = tt
+		tt, _ := time.Parse(time.RFC3339, e.ObservedAt)
+		events = append(events, parsedAuditEvent{event: e, at: tt, fingerprint: fingerprint})
+	}
+
+	// ausearch normally returns chronological data, but do not let an
+	// out-of-order page move the cursor past an older event before it is sent.
+	sort.SliceStable(events, func(i, j int) bool { return events[i].at.Before(events[j].at) })
+	for _, item := range events {
+		if a.isDuplicateFingerprint(item.fingerprint, item.at) {
+			continue
+		}
+		if item.at.After(a.cursor) {
+			a.cursor = item.at
 		}
 		select {
-		case a.events <- e:
+		case a.events <- item.event:
 		case <-a.ctx.Done():
 			return
 		}
 	}
+	a.pruneFingerprints()
+}
+
+func (a *AuditdCollector) isDuplicateFingerprint(fingerprint string, at time.Time) bool {
+	if a.seen == nil {
+		a.seen = make(map[string]time.Time)
+	}
+	if _, ok := a.seen[fingerprint]; ok {
+		return true
+	}
+	a.seen[fingerprint] = at
+	return false
+}
+
+func (a *AuditdCollector) pruneFingerprints() {
+	if a.cursor.IsZero() {
+		return
+	}
+	cutoff := a.cursor.Add(-auditFingerprintRetention)
+	for fingerprint, at := range a.seen {
+		if at.Before(cutoff) {
+			delete(a.seen, fingerprint)
+		}
+	}
+}
+
+func auditEventFingerprint(raw json.RawMessage) string {
+	canonical := raw
+	var value any
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
+	if decoder.Decode(&value) == nil {
+		if encoded, err := json.Marshal(value); err == nil {
+			canonical = encoded
+		}
+	}
+	digest := sha256.Sum256(canonical)
+	return hex.EncodeToString(digest[:16])
 }
 
 // normalizeAuditTime 把 ausearch 的 "12/26/2026 10:00:00.000" 形态
