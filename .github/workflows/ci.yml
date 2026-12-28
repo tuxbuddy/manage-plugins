@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [protocol, sdk, bpfevent, policy, sample, os-monitor, sysinfo-collector, kernel-monitor, kmsg-monitor, exporter-bridge, relay, disk-health, vuln-scanner, baseline-scanner, ebpf-sensor]
+        module: [protocol, sdk, bpfevent, policy, sample, os-monitor, sysinfo-collector, kernel-monitor, kmsg-monitor, exporter-bridge, relay, disk-health, vuln-scanner, baseline-scanner, ebpf-sensor, security-sensor]
     defaults:
       run:
         working-directory: ${{ matrix.module }}
@@ -52,10 +52,10 @@ jobs:
       - name: Assert bundle layout
         run: |
           set -euo pipefail
-          for b in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge relay vuln_scanner baseline_scanner disk_health ebpf_sensor; do
+          for b in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge relay vuln_scanner baseline_scanner disk_health ebpf_sensor security_sensor; do
             test -x "bin/plugins/$b/$b" || { echo "missing bin/plugins/$b/$b"; exit 1; }
           done
-          for y in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge vuln_scanner baseline_scanner disk_health ebpf_sensor; do
+          for y in os_monitor sysinfo_collector kernel_monitor kmsg_monitor exporter_bridge vuln_scanner baseline_scanner disk_health ebpf_sensor security_sensor; do
             test -f "bin/plugin-conf/$y.yml" || { echo "missing bin/plugin-conf/$y.yml"; exit 1; }
           done
           test -f bin/plugin-conf/relay.yaml

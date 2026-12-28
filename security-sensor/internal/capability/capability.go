@@ -17,6 +17,7 @@ package capability
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -41,6 +42,8 @@ type Probe struct {
 	HostPIDRunning func(name string) bool
 	// FalcoDirs 是 falco 二进制的额外搜索目录（捆绑落位目录优先于 PATH）。
 	FalcoDirs []string
+	// FalcoBinary, when specified in the plugin config, is the only permitted candidate.
+	FalcoBinary string
 }
 
 // NewProbe 返回打真机的默认探测实现。
@@ -48,7 +51,7 @@ func NewProbe() *Probe {
 	return &Probe{
 		Uname:    unameRelease,
 		Stat:     func(path string) error { _, err := os.Stat(path); return err },
-		LookPath: lookPath,
+		LookPath: exec.LookPath,
 		HostPIDRunning: func(name string) bool {
 			entries, err := os.ReadDir("/proc")
 			if err != nil {
@@ -77,16 +80,6 @@ func unameRelease() (string, error) {
 	return strings.TrimSpace(string(b)), nil
 }
 
-func lookPath(name string) (string, error) {
-	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
-		p := filepath.Join(dir, name)
-		if st, err := os.Stat(p); err == nil && !st.IsDir() && st.Mode()&0o111 != 0 {
-			return p, nil
-		}
-	}
-	return "", fmt.Errorf("%s not found in PATH", name)
-}
-
 func isPID(s string) bool {
 	for _, r := range s {
 		if r < '0' || r > '9' {
@@ -101,7 +94,7 @@ type Caps struct {
 	KernelRelease string `json:"kernel_release"` // uname release 原文
 	Kernel        [3]int `json:"kernel"`         // 解析后的 major.minor.patch（解析失败全 0）
 	KernelParsed  bool   `json:"kernel_parsed"`
-	BTFPresent    bool   `json:"btf_present"`    // /sys/kernel/btf/v1 存在
+	BTFPresent    bool   `json:"btf_present"`    // /sys/kernel/btf/vmlinux 存在
 	FalcoPath     string `json:"falco_path"`     // 可寻的 falco 二进制（空 = 未寻到）
 	AuditctlFound string `json:"auditctl_found"` // auditctl 路径（空 = 未寻到）
 	AusearchFound string `json:"ausearch_found"` // ausearch 路径（空 = 未寻到）
@@ -122,7 +115,7 @@ func (p *Probe) Detect() Caps {
 		c.KernelRelease = rel
 		c.Kernel, c.KernelParsed = parseKernel(rel)
 	}
-	const btfPath = "/sys/kernel/btf/v1"
+	const btfPath = "/sys/kernel/btf/vmlinux"
 	c.BTFPresent = p.Stat(btfPath) == nil
 	if pth, err := p.findFalco(); err == nil {
 		c.FalcoPath = pth
@@ -141,10 +134,13 @@ func (p *Probe) Detect() Caps {
 
 // findFalco 按顺序找 falco：捆绑目录 → PATH。
 func (p *Probe) findFalco() (string, error) {
+	if p.FalcoBinary != "" {
+		return p.LookPath(p.FalcoBinary)
+	}
 	for _, dir := range p.FalcoDirs {
 		cand := filepath.Join(dir, "falco")
-		if p.Stat(cand) == nil {
-			return cand, nil
+		if found, err := p.LookPath(cand); err == nil {
+			return found, nil
 		}
 	}
 	return p.LookPath("falco")
@@ -184,7 +180,7 @@ func Decide(c Caps) Decision {
 		// tier A 候选：需要 BTF + falco 二进制。
 		missing := []string{}
 		if !c.BTFPresent {
-			missing = append(missing, "BTF（/sys/kernel/btf/v1 不存在）")
+			missing = append(missing, "BTF（/sys/kernel/btf/vmlinux 不存在）")
 		}
 		if c.FalcoPath == "" {
 			missing = append(missing, "falco 二进制（捆绑目录与 PATH 均未寻到，可安装后重测）")

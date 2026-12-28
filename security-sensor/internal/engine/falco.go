@@ -100,8 +100,12 @@ func (f *FalcoCollector) Start(ctx context.Context) error {
 	}
 	f.wg.Add(1)
 	go func() {
+		defer f.wg.Done()
 		f.pump(stdout)
-		f.wg.Done()
+		// Always reap the child, including cancellation with a full event queue.
+		if err := f.cmd.Wait(); err != nil && f.ctx.Err() == nil {
+			f.emitErr(fmt.Errorf("falco exited: %w", err))
+		}
 		close(f.events)
 		close(f.errs)
 	}()
@@ -157,16 +161,8 @@ func (f *FalcoCollector) pump(r io.Reader) {
 	}
 	if err := sc.Err(); err != nil {
 		f.emitErr(fmt.Errorf("falco stdout: %w", err))
-	}
-	if f.cmd == nil || f.cmd.Process == nil {
-		return // 测试直调路径：无子进程可等
-	}
-	if err := f.cmd.Wait(); err != nil {
-		// ctx 取消导致的退出是预期停止，不报错。
-		select {
-		case <-f.ctx.Done():
-		default:
-			f.emitErr(fmt.Errorf("falco exited: %w", err))
+		if f.cancel != nil {
+			f.cancel()
 		}
 	}
 }
@@ -188,8 +184,6 @@ func (f *FalcoCollector) Stop() {
 		if f.cancel != nil {
 			f.cancel()
 		}
-		if f.cmd != nil && f.cmd.Process != nil {
-			_ = f.cmd.Process.Kill() // exec.CommandContext 已随 ctx 退出；兜底
-		}
+		f.wg.Wait()
 	})
 }
