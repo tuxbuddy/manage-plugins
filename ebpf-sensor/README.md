@@ -4,6 +4,8 @@
 
 `ebpf-sensor` 以独立插件形式为 manage-agent 提供内核级观测（调度延迟、块 IO 延迟、TCP 重传/RTT、OOM 与进程异常退出），不侵入 agent 主进程；内核不兼容或探针加载失败时明确降级，不影响心跳、资产管理与任务执行。
 
+[四档 Linux 内核抽查与十项正确性判据](../docs/b03/README.md) 记录了双架构对账、降级、开销和卸载结果。
+
 ## 当前进度
 
 机器可读进度块（单一真相源 = 探针注册表，`ebpf-sensor/scripts/reconcile-readme.sh` 渲染，CI 对账判漂移）：

@@ -1,0 +1,241 @@
+{
+  "workflow": 52250389964,
+  "job": 161580085232,
+  "utc": "2026-12-28T08:27:37Z",
+  "status": "success",
+  "deploy": "804279f25a6c5bf6cfcf612b24f5bb72c2ac69f4",
+  "plugins": "f4f5bb3f46bee6a3d950fdfa3d1f3497836746e1",
+  "tiers_sha256": "59b431151009164a86c8b18837958c6c38c0aa03c98403c656bb4f13c3982275",
+  "artifact_id": 18033253543,
+  "archive_digest": "sha256:a59b046a4bf3199b6d9c62aaa9f42d68b77ee78fe51cf665f3dd73fb2c29b2ff",
+  "tiers": [
+    {
+      "tier": "arm64",
+      "label": "ubuntu-24.04 (kernel 6.8) arm64 档",
+      "kernel": "6.8.0-155-generic",
+      "arch": "aarch64",
+      "supported": true,
+      "attached": 9,
+      "degraded": 1,
+      "failed": 0,
+      "noted": 1,
+      "correctness_ok": 8,
+      "correctness_fail": 0,
+      "perf": {
+        "rows": 46,
+        "soak_s": 420,
+        "rss_peak_kb": 41580,
+        "rss_steady_mean_kb": 30396,
+        "lck_steady_mean_kb": 0,
+        "lck_after_max_kb": 0,
+        "cpu_steady_pct": 9.22,
+        "cpu_steady_max_pct": 160.55,
+        "cpu_ondemand_max_pct": 188.3,
+        "cpu_load_pct": 4.34,
+        "sys_steady_pct": 12.28,
+        "recover_s": 20,
+        "profile_started": true,
+        "profile_unloaded": true,
+        "exit_mode": "term",
+        "gate": "info",
+        "gate_hard": false,
+        "csv_sha256": "66a63d79268566a52209336abfc78d33bad02929ae4b7ec3cb96cb37828102ea"
+      },
+      "verdict": "pass",
+      "probes": [
+        {
+          "probe": "sched_runqlat",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "blockio_latency",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "tcp_retrans",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "oom_events",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "reclaim_skbdrop",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "vfs_pagefault",
+          "doctor_enabled": true,
+          "event": "degraded",
+          "verdict": "PASS-DEGRADED",
+          "reason": "attach exceptions:page_fault_user unavailable (reading file /sys/kernel/tracing/events/exceptions/page_fault_user/id: open /sys/kernel/tracing/events/exceptions/page_fault_user/id: no such file or directory): memory.user_faults 归因记录缺失（memory.major_fault 口径不受影响，仍为 /proc/vmstat pgmajfault 差值）",
+          "quality": "valid"
+        },
+        {
+          "probe": "irq_wakeup",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "offcpu",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "profile_oncpu",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "perf_event(bpf-gate-exempt)",
+          "quality": "valid"
+        },
+        {
+          "probe": "fs_ext4",
+          "doctor_enabled": true,
+          "event": "started",
+          "verdict": "PASS-ATTACHED",
+          "reason": "",
+          "quality": "valid"
+        },
+        {
+          "probe": "kernel_anomaly",
+          "doctor_enabled": true,
+          "event": "none",
+          "verdict": "NOTE",
+          "reason": "runner 未接入该探针（-probe all 未包含），不对账",
+          "quality": "valid"
+        }
+      ],
+      "sensor_version": "v0.2.0",
+      "scenarios": {
+        "blockio": {
+          "result": "PASS",
+          "checksummed_files": 7,
+          "manifest_sha256": "1735fe8d9a3ad497fc72376442f31430bcefdc7ba4f9e3328206f868a39e4d27",
+          "windows": 8,
+          "sums": {
+            "issues": 76602,
+            "completes": 76565,
+            "completes_no_start": 11,
+            "key_collisions": 80,
+            "rq_full": 0,
+            "slow_dropped": 7,
+            "slow_emitted": 25,
+            "error_events_dropped": 0,
+            "err_bucket_dropped": 0,
+            "orphans_cleaned": 0
+          },
+          "latency_quality": {
+            "degraded": 11,
+            "valid": 1
+          },
+          "collision_windows": 7,
+          "reconcile": [
+            "mode=fio-direct windows=8 completes=76565 issues=76602 no_start=11 key_collisions=80 rq_full=0 diskstats_delta_ios=76423 [11->76434]",
+            "RESULT=PASS"
+          ]
+        },
+        "vfs": {
+          "result": "PASS",
+          "checksummed_files": 6,
+          "manifest_sha256": "9dfb919c8d3a0f373bbc45cd930f7ca4bbff7ecece5dcc2b919ee678a1717800",
+          "windows": 4,
+          "sums": {
+            "major_faults": 43,
+            "user_faults": 0,
+            "start_full": 0,
+            "exits_no_begin": 1,
+            "kind_mismatch": 0,
+            "orphans_cleaned": 1
+          },
+          "reconcile": [
+            "drop_caches=1 events=2 emitted=43 vmstat_delta=62 probe_base=1725(probe) [1595->1787] stats_major_sum=43 user_faults(tracepoint)=0 page_faults_records=0 pf_mode=vmstat-only vmstat_ok=True bad_labels=0",
+            "RESULT=PASS"
+          ]
+        },
+        "irq": {
+          "result": "PASS",
+          "checksummed_files": 10,
+          "manifest_sha256": "27d80eaf607122eca337cd6028bafbb43c89f7b2dfb24cb3112b3bd15f67504e",
+          "windows": 8,
+          "sums": {
+            "entries": 116933,
+            "exits": 116924,
+            "exits_no_start": 0,
+            "truncated": 0,
+            "out_of_range": 0
+          },
+          "reconcile": [
+            "entries=116933 exits=116924 no_start=0 truncated=0 out_of_range=0",
+            "softirq total emitted=42893 delta=46380; hardirq emitted=74028 numeric_delta=87922",
+            "RESULT=PASS"
+          ]
+        },
+        "offcpu": {
+          "result": "PASS",
+          "checksummed_files": 7,
+          "manifest_sha256": "55bb4a2c49702f8dd0b946fd2d520eb9ac4efee4e51e1048a2e42a60a25f65fe"
+        },
+        "profile": {
+          "result": "PASS",
+          "checksummed_files": 5,
+          "manifest_sha256": "c06b2a630fcd2f83dc4c5a3bac54d4e796b67d7a61af54b932206b6846318348"
+        },
+        "reclaim": {
+          "result": "PASS",
+          "checksummed_files": 12,
+          "manifest_sha256": "924a2ec335661f565e08eed4c262c2e6339a7544315d4d9af96bc663e5d24290"
+        },
+        "tcp": {
+          "result": "PASS",
+          "checksummed_files": 11,
+          "manifest_sha256": "001e4ebc462e788efc5cbbc899e6f168aa7985d578a5226c59b87eac076eb789"
+        },
+        "oom": {
+          "result": "PASS",
+          "checksummed_files": 9,
+          "manifest_sha256": "bc17548c04641206a65ba6e61d59fa8eb761f65796887306549cd3e86a9c4851"
+        }
+      },
+      "vm": "QEMU TCG",
+      "objects": {
+        "prog_baseline": 13,
+        "prog_during": 61,
+        "prog_after": 13,
+        "map_baseline": 1,
+        "map_during": 66,
+        "map_after": 1
+      },
+      "unload_checked": true,
+      "lease_acquired": true,
+      "map_reserved_peak_estimate_bytes": 15216988,
+      "map_budget_bytes": 33554432
+    }
+  ]
+}
