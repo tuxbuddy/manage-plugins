@@ -1,8 +1,8 @@
 # security-sensor — 运行时入侵检测 daemon 插件（TuxBuddy#35 二期）
 
-节点侧运行时检测执行体：引擎复用开源（**不自研检测规则库**），事件以
-`security-event/v1` JSON Lines 走 stdout 契约通道（agent 插件数据管道，
-data_type=46 上送控制面台账）。
+节点侧插件复用现有检测引擎，输出 `security-event/v1` JSON Lines。
+宿主自动转发 46 和正式台账仍待联调。默认保持关闭。
+[C06 可复跑样例](testdata/c06/README.md) 单列已测能力、拒绝与未测项。
 
 ## 三档引擎选择（启动时 doctor 实测，**不猜**）
 
@@ -39,7 +39,7 @@ auditctl/ausearch / auditd 运行态）。`supported=false` 属预期环境状�
 
 行为：doctor → 引擎选择（`engine: auto` 取最高可用档；显式指定但不可用
 → 结构化降级）→ 采集循环（falco spawn JSON 输出 / auditd ausearch 轮询）
-→ `security_floor` 过滤 → stdout 事件流。SIGTERM/SIGINT 优雅停止。
+→ `severity_floor` 过滤 → stdout 事件流。SIGTERM/SIGINT 优雅停止。
 
 ## 事件契约（security-event/v1）
 
@@ -50,8 +50,9 @@ auditctl/ausearch / auditd 运行态）。`supported=false` 属预期环境状�
 ```
 
 severity ∈ info|low|medium|high|critical（falco priority 词映射见
-internal/event；未知词保守降 medium）。**severity ≥ high 由控制面内呼
-告警**（D4，关联 manage-service#153）。
+internal/event；未知词保守降 medium）。D4 规定仅达到 high 及以上
+且满足入账与告警开关条件时才允许内呼告警，进度见
+[manage-service#153](https://github.com/tuxbuddy/manage-service/issues/153)。
 
 ## 配置（严格键面，sdk/config 加载）
 

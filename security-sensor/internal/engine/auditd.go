@@ -73,6 +73,7 @@ func (a *AuditdCollector) Stop() {
 		if a.cancel != nil {
 			a.cancel()
 		}
+		a.wg.Wait()
 	})
 }
 

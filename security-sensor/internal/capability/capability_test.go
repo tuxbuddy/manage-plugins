@@ -7,7 +7,7 @@ import (
 
 func fakeProbe(release string, btf bool, falco, auditctl, ausearch string, auditdRunning bool) *Probe {
 	exists := map[string]bool{
-		"/sys/kernel/btf/v1": btf,
+		"/sys/kernel/btf/vmlinux": btf,
 	}
 	if falco != "" {
 		exists[falco] = true
@@ -22,6 +22,9 @@ func fakeProbe(release string, btf bool, falco, auditctl, ausearch string, audit
 			return errors.New("missing")
 		},
 		LookPath: func(name string) (string, error) {
+			if name == falco && falco != "" {
+				return name, nil
+			}
 			switch name {
 			case "falco":
 				if falco != "" {
