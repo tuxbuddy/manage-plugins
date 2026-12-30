@@ -12,7 +12,7 @@ package policy
 import (
 	"fmt"
 
-	"gopkg.in/yaml.v3"
+	ekitconfig "github.com/oekit/core/config"
 )
 
 // Config 是节点本地策略（manage-agent#29）。
@@ -53,15 +53,22 @@ type Config struct {
 
 // ParseYAML 从一份「manage-agent 配置形态」的 YAML 文档中解析 policy 块。
 //
-// 与宿主 config.Parse 对 policy 块的解码口径一致（顶层 policy: 映射，
-// 未知字段忽略）；插件（如 ebpf-sensor -policy-file）用它读取节点策略文件，
-// 不需要引入宿主整份配置模型。语法损坏返回带 "parse config: " 前缀的错误，
+// 与宿主 config.Parse 对 policy 块的解码口径一致（顶层 policy: 映射）；
+// 插件（如 ebpf-sensor -policy-file）用它读取节点策略文件，不需要引入
+// 宿主整份配置模型。
+//
+// 统一走 oekit core config（manage-plugins#12）：${VAR}/${VAR:default} 展开
+// 与统一错误面，和 sdk/config 的其余配置入口同源。**刻意不启用严格键面**：
+// 未知字段忽略是本入口的历史兼容语义（存量节点策略文件可能带站点自定义
+// 键；本包是 fail-closed 安全面——转严格会让带旧键的策略文件解析失败，
+// 按 fail-closed 语义直接锁死该节点全部命令执行）。兼容例外在此显式声明，
+// 由 ParseYAML 兼容测试锚定。语法损坏返回带 "parse config: " 前缀的错误，
 // 调用方按 fail-closed 语义处理。
 func ParseYAML(data []byte) (Config, error) {
 	var doc struct {
 		Policy Config `yaml:"policy"`
 	}
-	if err := yaml.Unmarshal(data, &doc); err != nil {
+	if err := ekitconfig.Unmarshal(data, &doc); err != nil {
 		return Config{}, fmt.Errorf("parse config: %w", err)
 	}
 	return doc.Policy, nil
