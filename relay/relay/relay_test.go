@@ -304,12 +304,14 @@ func newE2EChain(t *testing.T, ingressE2E, exposeE2E, mismatchCA bool) *chainFix
 	return fx
 }
 
+func (fx *chainFixture) ready() bool {
+	return fx.a.node.Stats().Children == 1 && fx.b.node.Stats().Children == 1 &&
+		fx.c.node.Stats().Children == 1 && fx.d.node.Stats().HasParent
+}
+
 func (fx *chainFixture) waitReady(t *testing.T) {
 	t.Helper()
-	waitFor(t, 5*time.Second, "chain tunnels established", func() bool {
-		return fx.a.node.Stats().Children == 1 && fx.b.node.Stats().Children == 1 &&
-			fx.c.node.Stats().Children == 1 && fx.d.node.Stats().HasParent
-	})
+	waitFor(t, 5*time.Second, "chain tunnels established", fx.ready)
 }
 
 func httpGetBody(t *testing.T, url string) (int, string, error) {
@@ -550,8 +552,11 @@ func TestReconnectAfterMiddleNodeRestart(t *testing.T) {
 
 	// 重启 C（相同监听地址）：C 重连 B、D 重连 C，链路自动恢复。
 	fx.c = startNode(t, fx.cfgC)
-	fx.waitReady(t)
-	waitForDump(t, 15*time.Second, "dial recovers after C restart", dialOnce, dumpChain)
+	// D 可能在 C 首次监听前就已尝试连接，重连退避加上抖动可能超过 5 秒。
+	// 在原有恢复时限内同时确认完整拓扑和端到端拨号，超时保留四个节点的状态。
+	waitForDump(t, 15*time.Second, "chain and dial recover after C restart", func() bool {
+		return fx.ready() && dialOnce()
+	}, dumpChain)
 }
 
 // 正向可达场景：父节点 dial 子节点（dial: peer 的反面），不要求子节点出站；
