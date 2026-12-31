@@ -9,9 +9,9 @@ require (
 )
 
 require (
-	github.com/oekit/core v0.25.5 // indirect
-	github.com/oekit/logx v0.20.1 // indirect
-	github.com/oekit/pkg v0.94.3 // indirect
+	github.com/oekit/core v0.25.6 // indirect
+	github.com/oekit/logx v0.20.2 // indirect
+	github.com/oekit/pkg v0.94.4 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

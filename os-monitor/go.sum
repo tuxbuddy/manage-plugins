@@ -1,11 +1,11 @@
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/oekit/core v0.25.5 h1:yxJstDvL5jct/q9KusmOUEAUDLFkLHyfMYDUl7uBw0c=
-github.com/oekit/core v0.25.5/go.mod h1:XakblXI0cdSdwvmVb/RLRjHM9dWQeeSpjbg+xL6nEcI=
-github.com/oekit/logx v0.20.1 h1:PgY2d52lGcB2fpVVPxAsaAzpvVbAXykjLorvmId9cUA=
-github.com/oekit/logx v0.20.1/go.mod h1:aIxiaegg9jzyvXhGXNcjq7ljAdVC2ERUCHqGN+thui0=
-github.com/oekit/pkg v0.94.3 h1:opOtLosKhNlOrv7CUaicQV0M0yJeNXaYYoU368eaCoE=
-github.com/oekit/pkg v0.94.3/go.mod h1:Cr6sJpBX2a0gAIgLa32+NY69h/UZtuN6L1ZdXtP9upo=
+github.com/oekit/core v0.25.6 h1:m015+Z2ipPff+QTz8wyw8o9GkOfmBubh9mtwEuyJTaQ=
+github.com/oekit/core v0.25.6/go.mod h1:bSb9Gqnbl6DS/5OxPonIR6TV4vdv6OkZTtLrLagJg/o=
+github.com/oekit/logx v0.20.2 h1:LT8GpGf+rfLoDjT169hxywBaj1hXZM8pJxTAK/NU1J0=
+github.com/oekit/logx v0.20.2/go.mod h1:aIxiaegg9jzyvXhGXNcjq7ljAdVC2ERUCHqGN+thui0=
+github.com/oekit/pkg v0.94.4 h1:g0vowHXLyoW9TG8K0MXVrbJVHtNK2P/nzU3Dc+PR6mo=
+github.com/oekit/pkg v0.94.4/go.mod h1:Cr6sJpBX2a0gAIgLa32+NY69h/UZtuN6L1ZdXtP9upo=
 github.com/robfig/cron/v3 v3.0.1 h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
 github.com/robfig/cron/v3 v3.0.1/go.mod h1:eQICP3HwyT7UooqI/z+Ov+PtYAWygg1TEWWzGIFLtro=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
