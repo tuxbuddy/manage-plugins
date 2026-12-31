@@ -14,9 +14,9 @@ require (
 )
 
 require (
-	github.com/oekit/core v0.25.5 // indirect
-	github.com/oekit/logx v0.20.1 // indirect
-	github.com/oekit/pkg v0.94.3 // indirect
+	github.com/oekit/core v0.25.6 // indirect
+	github.com/oekit/logx v0.20.2 // indirect
+	github.com/oekit/pkg v0.94.4 // indirect
 	github.com/tuxbuddy/manage-plugins/protocol v0.1.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
